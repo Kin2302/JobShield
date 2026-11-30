@@ -8,23 +8,23 @@ namespace JobShield.Infrastructure;
 public sealed class AiServiceClient(HttpClient httpClient)
 {
     public async Task<AnalysisResult?> AnalyzeAsync(
+        string rawText,
         IReadOnlyList<PreparedSentence> sentences,
         CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        if (sentences.Count == 0)
+        if (string.IsNullOrWhiteSpace(rawText) || sentences.Count == 0)
         {
             return null;
         }
 
         var body = new
         {
+            raw_text = rawText,
             sentences = sentences.Select(s => new
             {
                 id = s.Id,
-                type = s.Type,
-                speaker = s.Speaker,
                 text = s.Text
             })
         };

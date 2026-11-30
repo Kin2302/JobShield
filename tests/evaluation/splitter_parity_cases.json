@@ -1,0 +1,331 @@
+{
+  "schema_version": "v4.1",
+  "cases": [
+    {
+      "case_id": "v4_spec_example_X",
+      "description": "Ví dụ X đặc tả v4: ngoài lề cọc trọ",
+      "raw_text": "Mai chuyển cọc phòng trọ 2 triệu vào STK 1903xxxxxxxx cho bác chủ nhà nhé.",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "Mai chuyển cọc phòng trọ 2 triệu vào STK 1903xxxxxxxx cho bác chủ nhà nhé.",
+          "start": 0,
+          "end": 74,
+          "utf16_start": 0,
+          "utf16_end": 74,
+          "line_index": 0
+        }
+      ]
+    },
+    {
+      "case_id": "v4_spec_example_Y",
+      "description": "Ví dụ Y đặc tả v4: ứng viên hỏi ngược và HR phủ định",
+      "raw_text": "Ứng viên: Nhận lớp gia sư có phải đóng cọc 500k không chị?\nHR: Trung tâm không thu phí nhận lớp em nhé.",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "Ứng viên: Nhận lớp gia sư có phải đóng cọc 500k không chị?",
+          "start": 0,
+          "end": 58,
+          "utf16_start": 0,
+          "utf16_end": 58,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "HR: Trung tâm không thu phí nhận lớp em nhé.",
+          "start": 59,
+          "end": 103,
+          "utf16_start": 59,
+          "utf16_end": 103,
+          "line_index": 1
+        }
+      ]
+    },
+    {
+      "case_id": "v4_spec_example_Z",
+      "description": "Ví dụ Z đặc tả v4: cắt theo \\n và dấu ; giữ 300.000đ",
+      "raw_text": "HR: Tuyển CTV nhập liệu tại nhà.\nHR: Lương nhận theo ngày; em đóng trước 300.000đ phí kích hoạt mã CTV, xong ca đầu hoàn lại.",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "HR: Tuyển CTV nhập liệu tại nhà.",
+          "start": 0,
+          "end": 32,
+          "utf16_start": 0,
+          "utf16_end": 32,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "HR: Lương nhận theo ngày;",
+          "start": 33,
+          "end": 58,
+          "utf16_start": 33,
+          "utf16_end": 58,
+          "line_index": 1
+        },
+        {
+          "id": "c3",
+          "text": "em đóng trước 300.000đ phí kích hoạt mã CTV, xong ca đầu hoàn lại.",
+          "start": 59,
+          "end": 125,
+          "utf16_start": 59,
+          "utf16_end": 125,
+          "line_index": 1
+        }
+      ]
+    },
+    {
+      "case_id": "semicolon_spacing_rules",
+      "description": "Dấu ; chỉ cắt khi ngay sau có khoảng trắng",
+      "raw_text": "Yêu cầu: chăm chỉ;đúng giờ; có laptop riêng; nộp hồ sơ trước 17h;",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "Yêu cầu: chăm chỉ;đúng giờ;",
+          "start": 0,
+          "end": 27,
+          "utf16_start": 0,
+          "utf16_end": 27,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "có laptop riêng;",
+          "start": 28,
+          "end": 44,
+          "utf16_start": 28,
+          "utf16_end": 44,
+          "line_index": 0
+        },
+        {
+          "id": "c3",
+          "text": "nộp hồ sơ trước 17h;",
+          "start": 45,
+          "end": 65,
+          "utf16_start": 45,
+          "utf16_end": 65,
+          "line_index": 0
+        }
+      ]
+    },
+    {
+      "case_id": "all_18_abbreviations",
+      "description": "18 từ viết tắt không bị cắt nhầm + cắt sau dấu !",
+      "raw_text": "Liên hệ Mr. Nam, Ms. Lan, Mrs. Hoa, Dr. Minh, ThS. Tuấn, TS. Hùng, TH. Hòa tại Cty TNHH. Sao Mai hoặc CP. Á Châu, Đ/c. P. Bến Nghé, Q. 1, TP. HCM (gần TX. Thuận An, TT. Long Thành), SĐT. 09xx.xxx.xxx hoặc SDT. 03xx.xxx.xxx nhé a/c. Cảm ơn! Hẹn gặp lại.",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "Liên hệ Mr. Nam, Ms. Lan, Mrs. Hoa, Dr. Minh, ThS. Tuấn, TS. Hùng, TH. Hòa tại Cty TNHH. Sao Mai hoặc CP. Á Châu, Đ/c. P. Bến Nghé, Q. 1, TP. HCM (gần TX. Thuận An, TT. Long Thành), SĐT. 09xx.xxx.xxx hoặc SDT. 03xx.xxx.xxx nhé a/c. Cảm ơn!",
+          "start": 0,
+          "end": 239,
+          "utf16_start": 0,
+          "utf16_end": 239,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "Hẹn gặp lại.",
+          "start": 240,
+          "end": 252,
+          "utf16_start": 240,
+          "utf16_end": 252,
+          "line_index": 0
+        }
+      ]
+    },
+    {
+      "case_id": "money_decimal_and_ordinals",
+      "description": "Số tiền, số thập phân và số thứ tự 1. 2. 10.",
+      "raw_text": "1. Lương cứng 8.5 triệu + thưởng 1.250.000đ.\n2. Phụ cấp ăn trưa 35.000đ/ngày.\n10. Thử việc 2 tháng hưởng 85% lương.",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "1. Lương cứng 8.5 triệu + thưởng 1.250.000đ.",
+          "start": 0,
+          "end": 44,
+          "utf16_start": 0,
+          "utf16_end": 44,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "2. Phụ cấp ăn trưa 35.000đ/ngày.",
+          "start": 45,
+          "end": 77,
+          "utf16_start": 45,
+          "utf16_end": 77,
+          "line_index": 1
+        },
+        {
+          "id": "c3",
+          "text": "10. Thử việc 2 tháng hưởng 85% lương.",
+          "start": 78,
+          "end": 115,
+          "utf16_start": 78,
+          "utf16_end": 115,
+          "line_index": 2
+        }
+      ]
+    },
+    {
+      "case_id": "urls_and_emails_with_trailing_dot",
+      "description": "URL/email giữ nguyên dấu chấm bên trong nhưng cắt dấu chấm cuối câu",
+      "raw_text": "Gửi CV về hr.tuyendung@company-vn.example.vn hoặc đăng ký tại https://tuyen-dung.example.vn/apply?ref=1.2. Ưu tiên nhắn zalo.me/xxxxx và t.me/demo_hr hoặc xem www.example.vn.",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "Gửi CV về hr.tuyendung@company-vn.example.vn hoặc đăng ký tại https://tuyen-dung.example.vn/apply?ref=1.2.",
+          "start": 0,
+          "end": 106,
+          "utf16_start": 0,
+          "utf16_end": 106,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "Ưu tiên nhắn zalo.me/xxxxx và t.me/demo_hr hoặc xem www.example.vn.",
+          "start": 107,
+          "end": 174,
+          "utf16_start": 107,
+          "utf16_end": 174,
+          "line_index": 0
+        }
+      ]
+    },
+    {
+      "case_id": "crlf_and_blank_lines",
+      "description": "CRLF và dòng trống xen kẽ không làm sai offset",
+      "raw_text": "  \r\n\r\nHR: Chào em!  \r\n   \nỨng viên: Dạ em chào chị ạ? Mong chị tư vấn.\r\n  ",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "HR: Chào em!",
+          "start": 6,
+          "end": 18,
+          "utf16_start": 6,
+          "utf16_end": 18,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "Ứng viên: Dạ em chào chị ạ?",
+          "start": 26,
+          "end": 53,
+          "utf16_start": 26,
+          "utf16_end": 53,
+          "line_index": 1
+        },
+        {
+          "id": "c3",
+          "text": "Mong chị tư vấn.",
+          "start": 54,
+          "end": 70,
+          "utf16_start": 54,
+          "utf16_end": 70,
+          "line_index": 1
+        }
+      ]
+    },
+    {
+      "case_id": "emoji_supplementary_plane_utf16",
+      "description": "Emoji ngoài BMP kiểm tra lệch offset Python vs UTF-16",
+      "raw_text": "🔥 Tuyển gấp CTV gói hàng 💸! Lương 300.000đ/ngày 😊; nhận việc ngay 👉 https://tuyen-dung.example.vn.\n✅ Không thu phí.",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "🔥 Tuyển gấp CTV gói hàng 💸!",
+          "start": 0,
+          "end": 27,
+          "utf16_start": 0,
+          "utf16_end": 29,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "Lương 300.000đ/ngày 😊;",
+          "start": 28,
+          "end": 50,
+          "utf16_start": 30,
+          "utf16_end": 53,
+          "line_index": 0
+        },
+        {
+          "id": "c3",
+          "text": "nhận việc ngay 👉 https://tuyen-dung.example.vn.",
+          "start": 51,
+          "end": 98,
+          "utf16_start": 54,
+          "utf16_end": 102,
+          "line_index": 0
+        },
+        {
+          "id": "c4",
+          "text": "✅ Không thu phí.",
+          "start": 99,
+          "end": 115,
+          "utf16_start": 103,
+          "utf16_end": 119,
+          "line_index": 1
+        }
+      ]
+    },
+    {
+      "case_id": "grouped_punctuation",
+      "description": "Cụm dấu kết câu liên tiếp ?! ... !!!",
+      "raw_text": "Em chuyển khoản ngay được không?! Bên anh đang giữ 1 suất cuối... Nhanh tay lên!!!",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "Em chuyển khoản ngay được không?!",
+          "start": 0,
+          "end": 33,
+          "utf16_start": 0,
+          "utf16_end": 33,
+          "line_index": 0
+        },
+        {
+          "id": "c2",
+          "text": "Bên anh đang giữ 1 suất cuối...",
+          "start": 34,
+          "end": 65,
+          "utf16_start": 34,
+          "utf16_end": 65,
+          "line_index": 0
+        },
+        {
+          "id": "c3",
+          "text": "Nhanh tay lên!!!",
+          "start": 66,
+          "end": 82,
+          "utf16_start": 66,
+          "utf16_end": 82,
+          "line_index": 0
+        }
+      ]
+    },
+    {
+      "case_id": "long_unpunctuated_clause_no_soft_cut",
+      "description": "Đoạn dài > 2.600 ký tự không dấu câu tuyệt đối không cắt mềm",
+      "raw_text": "tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp liên hệ phòng nhân sự",
+      "expected_segments": [
+        {
+          "id": "c1",
+          "text": "tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp tuyển nhân viên kho sắp xếp hàng hóa theo ca hành chính tại khu công nghiệp liên hệ phòng nhân sự",
+          "start": 0,
+          "end": 2757,
+          "utf16_start": 0,
+          "utf16_end": 2757,
+          "line_index": 0
+        }
+      ]
+    },
+    {
+      "case_id": "blank_and_whitespace_only",
+      "description": "Chuỗi chỉ chứa khoảng trắng và xuống dòng",
+      "raw_text": "   \r\n\t  \n  ",
+      "expected_segments": []
+    }
+  ]
+}

@@ -18,8 +18,10 @@ import torch
 from transformers import AutoModel, AutoModelForSequenceClassification, AutoTokenizer
 
 AI_DIR = Path(__file__).resolve().parents[3] / "services" / "ai"
-if str(AI_DIR) not in sys.path:
-    sys.path.insert(0, str(AI_DIR))
+LEGACY_AI_DIR = Path(__file__).resolve().parents[1] / "_legacy_ai"
+for p in (AI_DIR, LEGACY_AI_DIR):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
 from preprocessing_v3 import (
     CODES,

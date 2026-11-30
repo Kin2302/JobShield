@@ -17,22 +17,20 @@ if (!Uri.TryCreate(aiServiceUrl, UriKind.Absolute, out var aiServiceUri) ||
     throw new InvalidOperationException("AiService:BaseUrl phải là địa chỉ HTTP hợp lệ.");
 }
 
-var apiKey = builder.Configuration["Groq:ApiKey"];
-var model = builder.Configuration["Groq:Model"];
-GroqSentenceClient? groqClient = string.IsNullOrWhiteSpace(apiKey)
-    ? null
-    : string.IsNullOrWhiteSpace(model)
-        ? new GroqSentenceClient(apiKey)
-        : new GroqSentenceClient(apiKey, model);
-
 var permitLimit = Math.Max(1, builder.Configuration.GetValue<int?>("RateLimiting:PermitLimit") ?? 20);
 var windowSeconds = Math.Max(1, builder.Configuration.GetValue<int?>("RateLimiting:WindowSeconds") ?? 60);
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    // Only trust loopback and private Docker/LAN proxy subnets to prevent direct X-Forwarded-For spoofing.
     options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("127.0.0.0/8"));
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("::1/128"));
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("10.0.0.0/8"));
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("172.16.0.0/12"));
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("192.168.0.0/16"));
 });
 
 builder.Services.AddRateLimiter(options =>
@@ -60,7 +58,7 @@ builder.Services.AddRateLimiter(options =>
 });
 
 builder.Services.AddSingleton(ScenarioCatalogLoader.Load());
-builder.Services.AddSingleton<ISentenceSplitService>(_ => new SentenceSplitService(groqClient));
+builder.Services.AddSingleton<ISentenceSplitService, SentenceSplitService>();
 
 builder.Services.AddHttpClient<AiServiceClient>(client =>
 {
@@ -80,11 +78,6 @@ app.Use(async (context, next) =>
     await next();
 });
 app.UseRateLimiter();
-
-if (groqClient is null)
-{
-    app.Logger.LogInformation("Không có Groq:ApiKey; sử dụng bộ tách câu dự phòng cục bộ.");
-}
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok", service = "jobshield-api" }));
 app.MapPost("/api/analyze", AnalyzeEndpoint.HandleAsync).RequireRateLimiting("analyze");

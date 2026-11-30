@@ -21,16 +21,7 @@ if (-not $nodeCmd) {
 }
 
 if (-not $env:JOBSHIELD_MODEL_DIR) {
-    $env:JOBSHIELD_MODEL_DIR = Join-Path $repo 'models/v3/jobshield-phobert-v3-typeA'
-}
-if (-not $env:JOBSHIELD_VNCORENLP_DIR) {
-    $env:JOBSHIELD_VNCORENLP_DIR = Join-Path $repo 'models/vncorenlp'
-}
-if (-not $env:JAVA_HOME) {
-    $defaultJdk = 'C:/Program Files/Microsoft/jdk-21.0.13.21-hotspot'
-    if (Test-Path -LiteralPath $defaultJdk) {
-        $env:JAVA_HOME = $defaultJdk
-    }
+    $env:JOBSHIELD_MODEL_DIR = Join-Path $repo 'models/v4/jobshield-xlmr-v4'
 }
 
 foreach ($required in @(
@@ -39,10 +30,10 @@ foreach ($required in @(
     $vite,
     (Join-Path $repo 'frontend/dist/index.html'),
     (Join-Path $env:JOBSHIELD_MODEL_DIR 'model_meta.json'),
-    (Join-Path $env:JOBSHIELD_VNCORENLP_DIR 'VnCoreNLP-1.2.jar')
+    (Join-Path $env:JOBSHIELD_MODEL_DIR 'thresholds.json')
 )) {
     if (-not (Test-Path -LiteralPath $required)) {
-        throw "Thieu file $required. Hay cai dat, build va kiem tra duong dan model/VnCoreNLP truoc."
+        throw "Thieu file $required. Hay cai dat, build va kiem tra duong dan model truoc."
     }
 }
 

@@ -20,7 +20,8 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 EVAL_DIR = Path(__file__).resolve().parent
 AI_DIR = Path(__file__).resolve().parents[3] / "services" / "ai"
-for p in (EVAL_DIR, AI_DIR):
+LEGACY_AI_DIR = Path(__file__).resolve().parents[1] / "_legacy_ai"
+for p in (EVAL_DIR, AI_DIR, LEGACY_AI_DIR):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 

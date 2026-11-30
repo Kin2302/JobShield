@@ -130,7 +130,7 @@ export default function App() {
             <h1>Hồ sơ đến tay</h1><div className="case-desk"><aside className="desk-note">Ghi chú của Soi<strong>{caseTitle ? 'Hồ sơ đã đến. Bạn kiểm tra lại nội dung nhé.' : 'Dán hồ sơ lên tờ giấy này để tôi xem nhé.'}</strong></aside>
             <form onSubmit={analyze}>
               <label htmlFor="input">{caseTitle || 'Tin tuyển dụng hoặc đoạn hội thoại'}</label>
-              <p id="input-hint">Nội dung có thể được gửi đến Groq để tách câu (hoặc tự động tách cục bộ khi dự phòng). Hãy che thông tin cá nhân trước khi gửi.</p>
+              <p id="input-hint">Nội dung được tách câu và phân tích cục bộ, không gửi sang dịch vụ bên thứ ba.</p>
               <textarea id="input" value={text} aria-describedby="input-hint" autoComplete="off"
                 placeholder="Dán nội dung vào đây…" onChange={event => { setText(event.target.value); setError(''); }} />
               {error && <p className="input-error" role="alert">{error}</p>}

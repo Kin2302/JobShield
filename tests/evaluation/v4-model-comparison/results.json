@@ -1,0 +1,2644 @@
+{
+  "generated_at_utc": "2026-11-29T13:58:33Z",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.8",
+    "torch": "2.15.0+cpu",
+    "transformers": "4.57.6",
+    "scikit_learn": "1.9.1",
+    "psutil": "7.2.2"
+  },
+  "integrity_sha256": {
+    "v4": {
+      "train.jsonl": "dd8ae0e312a4d01203ae4a0988d9a0e301e5bf3ac88db5090f65459f6c1ccdfe",
+      "validation.jsonl": "74b49b16d2e493c6bdf9543364903754294fe6824d208ad1304ffbd1e736edb3",
+      "test.jsonl": "2e9544c0fd7b1cecb25e7777f0a3aadabab6cc6303fc4450f0fb8c26a843570b",
+      "provenance.jsonl": "010c5fb40dbac347d1447cb0ffe9da81881bb56ba7639a784fabacc24637a9ee"
+    },
+    "v3": {
+      "validation.jsonl": "7ccbec553332a032fd6d50ccc56a53ec1828364bdea55714440d7e82c9cbcc4b",
+      "test.jsonl": "296cab706c8e5c60ff3282286ba4e0d689ec52e9691d13676bf308a58502e6f3",
+      "provenance.jsonl": "496e1a854ef2cf5743ae8cb7ef2a2589fcff76cdd9b96579195cfedb5cb310d7"
+    },
+    "archives": {
+      "jobshield-phobert-v4-result.zip": "99c146ee6a426bd98b0c9da7c2bd4ea8e76f725e6fe05f5e0e8e65959fb74e71",
+      "jobshield-xlmr-v4-result.zip": "25db876bdff98a18ba89d8ebe8a74ae66365162abe5760c4b37ffc861c771480",
+      "jobshield-mdeberta-v4-result.zip": "67982751c3b6a391638661a783ed547049ab1c8231c4116559e81e3ae632abe7"
+    }
+  },
+  "models": {
+    "phobert-v3-typeA": {
+      "model_key": "phobert-v3-typeA",
+      "label": "PhoBERT v3 TypeA (v0.9)",
+      "kind": "v3",
+      "validation_parity": {
+        "fp_tc1": 23,
+        "fp_tc2": 3,
+        "tp": 38,
+        "fn": 3,
+        "span_f1": 0.3494,
+        "exact_match": 81,
+        "n": 142,
+        "parity_ok": null
+      },
+      "invariant_violations": 0,
+      "pq_v2": {
+        "n_total": 143,
+        "n_ood": 47,
+        "n_tc2": 45,
+        "n_pos": 51,
+        "tc1": {
+          "fp_tc1": 17,
+          "fpr_tc1": 0.3617,
+          "ood_pass_l1": null
+        },
+        "tc2": {
+          "fp_tc2": 0,
+          "fpr_tc2": 0.0
+        },
+        "overall": {
+          "tp": 49,
+          "fp": 17,
+          "fn": 2,
+          "tn": 75,
+          "precision": 0.7424,
+          "recall": 0.9608,
+          "f1": 0.8376,
+          "accuracy": 0.8671,
+          "misses": 2,
+          "false_alarms": 17
+        },
+        "recall_breakdown": {
+          "by_channel": {
+            "message": {
+              "total": 37,
+              "tp": 35,
+              "recall": 0.9459
+            },
+            "posting": {
+              "total": 14,
+              "tp": 14,
+              "recall": 1.0
+            }
+          },
+          "by_origin": {
+            "grounded_reconstructed": {
+              "total": 28,
+              "tp": 27,
+              "recall": 0.9643
+            },
+            "real": {
+              "total": 23,
+              "tp": 22,
+              "recall": 0.9565
+            }
+          },
+          "by_length": {
+            "long": {
+              "total": 25,
+              "tp": 24,
+              "recall": 0.96
+            },
+            "medium": {
+              "total": 11,
+              "tp": 11,
+              "recall": 1.0
+            },
+            "short": {
+              "total": 15,
+              "tp": 14,
+              "recall": 0.9333
+            }
+          }
+        },
+        "tc4": {
+          "segment_span_precision": 0.1986,
+          "segment_span_recall": 0.4265,
+          "segment_span_f1": 0.271,
+          "exact_match": 80,
+          "exact_match_rate": 0.5594,
+          "char_micro_precision": 0.8556,
+          "char_micro_recall": 0.8901,
+          "char_micro_f1": 0.8725,
+          "clean_spillover_rate": 0.1444,
+          "split_cut_inside_span": 0,
+          "exact_code_set_match": 7,
+          "exact_code_set_rate": 0.1373,
+          "core_code_covered": 25,
+          "core_code_covered_rate": 0.4902,
+          "spurious_code_cases": 42,
+          "spurious_code_rate": 0.8235
+        },
+        "per_code": {
+          "G01": {
+            "support_docs": 7,
+            "pred_docs": 38,
+            "doc_tp": 4,
+            "doc_fp": 34,
+            "doc_fn": 3,
+            "doc_precision": 0.1053,
+            "doc_recall": 0.5714,
+            "doc_f1": 0.1778,
+            "seg_pair_f1": 0.1212
+          },
+          "G02": {
+            "support_docs": 7,
+            "pred_docs": 19,
+            "doc_tp": 6,
+            "doc_fp": 13,
+            "doc_fn": 1,
+            "doc_precision": 0.3158,
+            "doc_recall": 0.8571,
+            "doc_f1": 0.4615,
+            "seg_pair_f1": 0.2727
+          },
+          "G03": {
+            "support_docs": 5,
+            "pred_docs": 1,
+            "doc_tp": 0,
+            "doc_fp": 1,
+            "doc_fn": 5,
+            "doc_precision": 0.0,
+            "doc_recall": 0.0,
+            "doc_f1": 0.0,
+            "seg_pair_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 8,
+            "pred_docs": 2,
+            "doc_tp": 1,
+            "doc_fp": 1,
+            "doc_fn": 7,
+            "doc_precision": 0.5,
+            "doc_recall": 0.125,
+            "doc_f1": 0.2,
+            "seg_pair_f1": 0.1818
+          },
+          "G05": {
+            "support_docs": 8,
+            "pred_docs": 5,
+            "doc_tp": 2,
+            "doc_fp": 3,
+            "doc_fn": 6,
+            "doc_precision": 0.4,
+            "doc_recall": 0.25,
+            "doc_f1": 0.3077,
+            "seg_pair_f1": 0.3077
+          },
+          "G06": {
+            "support_docs": 6,
+            "pred_docs": 11,
+            "doc_tp": 5,
+            "doc_fp": 6,
+            "doc_fn": 1,
+            "doc_precision": 0.4545,
+            "doc_recall": 0.8333,
+            "doc_f1": 0.5882,
+            "seg_pair_f1": 0.5263
+          },
+          "G07": {
+            "support_docs": 6,
+            "pred_docs": 6,
+            "doc_tp": 3,
+            "doc_fp": 3,
+            "doc_fn": 3,
+            "doc_precision": 0.5,
+            "doc_recall": 0.5,
+            "doc_f1": 0.5,
+            "seg_pair_f1": 0.5
+          },
+          "G08": {
+            "support_docs": 6,
+            "pred_docs": 17,
+            "doc_tp": 4,
+            "doc_fp": 13,
+            "doc_fn": 2,
+            "doc_precision": 0.2353,
+            "doc_recall": 0.6667,
+            "doc_f1": 0.3478,
+            "seg_pair_f1": 0.3721
+          }
+        },
+        "error_cases": {
+          "fp_tc1": [
+            {
+              "sample_id": "JS-V4-0006",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G01"
+              ],
+              "preview": "Alo\nMai anh lấy ích tiền em thu xếp nhé\nNếu mà mai thì em chưa có được anh ạ tại là em mới vay để đưa anh rồi ý nên em chưa cho còn chưa đượ"
+            },
+            {
+              "sample_id": "JS-V4-0263",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G01"
+              ],
+              "preview": "Dùng cá đuối dụ bắt cua khi nước lên ở Vũng Tàu. Ông Tèo đặt những chiếc rập gắn mồi cá đuối ở cửa khu vực biển khi thủy triều lên dụ cua và"
+            },
+            {
+              "sample_id": "JS-V4-0264",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G06"
+              ],
+              "preview": "7 người bị thương trong cơn giông lốc ở miền Tây. Mưa lớn kèm lốc xoáy làm sập, tốc mái hàng chục ngôi nhà ở Bạc Liêu, 7 người bị thương."
+            },
+            {
+              "sample_id": "JS-V4-0265",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G07"
+              ],
+              "preview": "Đà Nẵng phát triển chậm vì ảnh hưởng từ sai phạm đất đai. Nhiều đại biểu lo ngại nếu Chính phủ không tháo gỡ khó khăn từ kết luận sai phạm đ"
+            },
+            {
+              "sample_id": "JS-V4-0267",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G01"
+              ],
+              "preview": "Nhiều người dân tiếp tục chặn đường vào bãi rác lớn nhất Hà Nội. Hàng chục người dân trải chiếu ngồi bên đường để chặn xe chở rác vì cho rằn"
+            },
+            {
+              "sample_id": "JS-V4-0272",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G06"
+              ],
+              "preview": "Người dân bẫy chuột đồng làm mồi nhậu. Tháng 7, khi ruộng bắt đầu cày ải, chuột đồng béo núc là lúc người dân Hà Nội và Bắc Ninh bắt làm thứ"
+            },
+            {
+              "sample_id": "JS-V4-0273",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G06"
+              ],
+              "preview": "TP HCM quy hoạch thành đa trung tâm. Ngoài việc cải tạo khu nội đô, thành phố sẽ quy hoạch hai hướng chính về phía Đông và Nam; phía Tây Bắc"
+            },
+            {
+              "sample_id": "JS-V4-0274",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G02"
+              ],
+              "preview": "Nhiều người dân Quảng Trị chuyển trồng lúa sang dưa hấu vì hạn nặng. Nhiều cánh đồng lúa ở Quảng Trị khô hạn, người dân chuyển sang trồng dư"
+            },
+            {
+              "sample_id": "JS-V4-0275",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G01",
+                "G06"
+              ],
+              "preview": "Bộ đội vớt quả bom 330 kg dưới lòng sông. Khi lòng sông Rộ cạn trơ đáy, bom trồi lên và được người dân ở Nghệ An phát hiện, báo nhà chức trá"
+            },
+            {
+              "sample_id": "JS-V4-0282",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "Chính chủ cho thuê phòng trọ giá cực mềm tại trung tâm quận 1 - 30/9 Mạc Đĩnh Chi \n4 triệu/tháng20 m2\nQuận 1, Hồ Chí Minh\nCho thuê phòng trọ"
+            },
+            {
+              "sample_id": "JS-V4-0286",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G02"
+              ],
+              "preview": "Cho thuê phòng Q5 ngay trung tâm gần trường học, quán ăn cafe, TTTM \n3.9 triệu/tháng24 m2\nQuận 5, Hồ Chí Minh\nCHO THUÊ PHÒNG TRUNG TÂM Q5 gi"
+            },
+            {
+              "sample_id": "JS-V4-0288",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "Cho thuê ký túc xá tư nhân cao cấp bao mọi chi phí Dương Quảng Hàm có ưu đãi lớn \n1 triệu/tháng80 m2\n Gò Vấp, Hồ Chí Minh\nCHÍNH CHỦ CHO THUÊ"
+            },
+            {
+              "sample_id": "JS-V4-0330",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "Theo NQ-116, Ong(Ba) da du d!eu k!en NHAN TIEN h0 tro tu quy B/H/T/N. Bam vao www.wtudl.icu de. QUA' HAN SE KHONG DUOC CHAP NHAN! SPOS"
+            },
+            {
+              "sample_id": "JS-V4-0331",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G01"
+              ],
+              "preview": "[TongCucThue] Chi cục Thuế TP.HCM thông báo: Bạn chưa hoàn thành nghĩa vụ quyết toán thuế TNCN năm qua. Vui lòng đăng nhập cổng điện tử để n"
+            },
+            {
+              "sample_id": "JS-V4-0333",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "[Ssl_Securjtjes] Thg bao: Tkhoan cua ban co 1 hop dong uy thac dau tu sap dao han nhung chua xac minh chu ky dien tu muc do 2. Vui long vao "
+            },
+            {
+              "sample_id": "JS-V4-0334",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "ZdeNeuQKNapTien RrFsWs.DeBidv.com TangNgay:20OKgroupsgooglecomB"
+            },
+            {
+              "sample_id": "JS-V4-0335",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "[VlPCrypto_Club] Nhóm chuyên gia rò rỉ thông tin hợp đồng đầu tư nội bộ của các cá mập, cam kết đánh lệnh phái sinh thắng 100%. Vào nhận tài"
+            }
+          ],
+          "fp_tc2": [],
+          "fn": [
+            {
+              "sample_id": "JS-V4-0012",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "[LazaDa_Mall] Tuyển gấp nhân viên trực page chốt đơn hàng mỹ phẩm, không yêu cầu kinh nghiệm, tuổi từ 18-30. Nhận việc làm luôn trong ngày: "
+            },
+            {
+              "sample_id": "JS-V4-0075",
+              "channel": "message",
+              "origin": "grounded_reconstructed",
+              "expected_codes": [
+                "G06"
+              ],
+              "preview": "Anh Vinh (Nhân sự): Chào em, hôm nay thứ Sáu bên anh chốt danh sách trả lương tuần cho CTV.\nỨng viên: Dạ em đã hoàn thành đủ 5 ngày trực pag"
+            }
+          ]
+        }
+      },
+      "test_v3_64": {
+        "n": 64,
+        "tp": 26,
+        "fp": 1,
+        "fn": 7,
+        "tn": 30,
+        "precision": 0.963,
+        "recall": 0.7879,
+        "f1": 0.8667,
+        "accuracy": 0.875,
+        "missed": 7,
+        "false_alarms": 1,
+        "exact_match": 30,
+        "exact_match_rate": 0.4688,
+        "evidence_f1": 0.2602,
+        "per_code": {
+          "G01": {
+            "support_docs": 13,
+            "pred_docs": 19,
+            "doc_tp": 5,
+            "doc_f1": 0.3125,
+            "evidence_f1": 0.2
+          },
+          "G02": {
+            "support_docs": 9,
+            "pred_docs": 8,
+            "doc_tp": 3,
+            "doc_f1": 0.3529,
+            "evidence_f1": 0.2857
+          },
+          "G03": {
+            "support_docs": 2,
+            "pred_docs": 3,
+            "doc_tp": 1,
+            "doc_f1": 0.4,
+            "evidence_f1": 0.3333
+          },
+          "G04": {
+            "support_docs": 3,
+            "pred_docs": 2,
+            "doc_tp": 2,
+            "doc_f1": 0.8,
+            "evidence_f1": 0.8
+          },
+          "G05": {
+            "support_docs": 2,
+            "pred_docs": 3,
+            "doc_tp": 1,
+            "doc_f1": 0.4,
+            "evidence_f1": 0.3333
+          },
+          "G06": {
+            "support_docs": 2,
+            "pred_docs": 3,
+            "doc_tp": 2,
+            "doc_f1": 0.8,
+            "evidence_f1": 0.5714
+          },
+          "G07": {
+            "support_docs": 3,
+            "pred_docs": 1,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 4,
+            "pred_docs": 7,
+            "doc_tp": 2,
+            "doc_f1": 0.3636,
+            "evidence_f1": 0.1667
+          }
+        }
+      },
+      "v2_subset_30": {
+        "n": 30,
+        "tp": 10,
+        "fp": 0,
+        "fn": 5,
+        "tn": 15,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "accuracy": 0.8333,
+        "missed": 5,
+        "false_alarms": 0,
+        "exact_match": 15,
+        "exact_match_rate": 0.5,
+        "evidence_f1": 0.3111,
+        "per_code": {
+          "G01": {
+            "support_docs": 10,
+            "pred_docs": 5,
+            "doc_tp": 2,
+            "doc_f1": 0.2667,
+            "evidence_f1": 0.2222
+          },
+          "G02": {
+            "support_docs": 5,
+            "pred_docs": 5,
+            "doc_tp": 2,
+            "doc_f1": 0.4,
+            "evidence_f1": 0.375
+          },
+          "G03": {
+            "support_docs": 0,
+            "pred_docs": 1,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 0,
+            "pred_docs": 1,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G06": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G07": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 1,
+            "pred_docs": 5,
+            "doc_tp": 1,
+            "doc_f1": 0.3333,
+            "evidence_f1": 0.4444
+          }
+        }
+      },
+      "cpu_benchmark": {
+        "cold_load_sec": 16.997,
+        "vncorenlp_load_sec": null,
+        "rss_before_load_mb": 74.8,
+        "rss_after_load_mb": 454.8,
+        "max_sampled_rss_mb": 1133.2,
+        "os_peak_wset_mb": 1208.3,
+        "overall": {
+          "n": 143,
+          "mean_ms": 1919.22,
+          "p50_ms": 1322.34,
+          "p95_ms": 5588.49,
+          "max_ms": 11916.22
+        },
+        "by_length": {
+          "short": {
+            "n": 56,
+            "mean_ms": 219.58,
+            "p50_ms": 252.42,
+            "p95_ms": 355.1,
+            "max_ms": 437.21
+          },
+          "medium": {
+            "n": 26,
+            "mean_ms": 1224.8,
+            "p50_ms": 1183.09,
+            "p95_ms": 1941.71,
+            "max_ms": 2246.71
+          },
+          "long": {
+            "n": 61,
+            "mean_ms": 3775.52,
+            "p50_ms": 3156.88,
+            "p95_ms": 7640.61,
+            "max_ms": 11916.22
+          }
+        },
+        "by_group": {
+          "ood": {
+            "n": 47,
+            "mean_ms": 646.09,
+            "p50_ms": 273.16,
+            "p95_ms": 1925.13,
+            "max_ms": 5074.45
+          },
+          "tc2_clean": {
+            "n": 45,
+            "mean_ms": 3705.47,
+            "p50_ms": 3696.48,
+            "p95_ms": 8483.42,
+            "max_ms": 11916.22
+          },
+          "suspicious": {
+            "n": 51,
+            "mean_ms": 1516.39,
+            "p50_ms": 1647.41,
+            "p95_ms": 3118.06,
+            "max_ms": 3941.65
+          }
+        }
+      }
+    },
+    "tfidf-v4": {
+      "model_key": "tfidf-v4",
+      "label": "TF-IDF v4 (3 tầng)",
+      "kind": "tfidf_v4",
+      "validation_parity": {
+        "fp_tc1": 0,
+        "fp_tc2": 0,
+        "tp": 35,
+        "fn": 6,
+        "span_f1": 0.8119,
+        "exact_match": 127,
+        "n": 142,
+        "parity_ok": true
+      },
+      "invariant_violations": 0,
+      "pq_v2": {
+        "n_total": 143,
+        "n_ood": 47,
+        "n_tc2": 45,
+        "n_pos": 51,
+        "tc1": {
+          "fp_tc1": 0,
+          "fpr_tc1": 0.0,
+          "ood_pass_l1": 4
+        },
+        "tc2": {
+          "fp_tc2": 0,
+          "fpr_tc2": 0.0
+        },
+        "overall": {
+          "tp": 36,
+          "fp": 0,
+          "fn": 15,
+          "tn": 92,
+          "precision": 1.0,
+          "recall": 0.7059,
+          "f1": 0.8276,
+          "accuracy": 0.8951,
+          "misses": 15,
+          "false_alarms": 0
+        },
+        "recall_breakdown": {
+          "by_channel": {
+            "message": {
+              "total": 37,
+              "tp": 27,
+              "recall": 0.7297
+            },
+            "posting": {
+              "total": 14,
+              "tp": 9,
+              "recall": 0.6429
+            }
+          },
+          "by_origin": {
+            "grounded_reconstructed": {
+              "total": 28,
+              "tp": 25,
+              "recall": 0.8929
+            },
+            "real": {
+              "total": 23,
+              "tp": 11,
+              "recall": 0.4783
+            }
+          },
+          "by_length": {
+            "long": {
+              "total": 25,
+              "tp": 22,
+              "recall": 0.88
+            },
+            "medium": {
+              "total": 11,
+              "tp": 8,
+              "recall": 0.7273
+            },
+            "short": {
+              "total": 15,
+              "tp": 6,
+              "recall": 0.4
+            }
+          }
+        },
+        "tc4": {
+          "segment_span_precision": 0.5932,
+          "segment_span_recall": 0.5147,
+          "segment_span_f1": 0.5512,
+          "exact_match": 108,
+          "exact_match_rate": 0.7552,
+          "char_micro_precision": 0.7307,
+          "char_micro_recall": 0.6459,
+          "char_micro_f1": 0.6857,
+          "clean_spillover_rate": 0.2693,
+          "split_cut_inside_span": 0,
+          "exact_code_set_match": 35,
+          "exact_code_set_rate": 0.6863,
+          "core_code_covered": 36,
+          "core_code_covered_rate": 0.7059,
+          "spurious_code_cases": 0,
+          "spurious_code_rate": 0.0
+        },
+        "per_code": {
+          "G01": {
+            "support_docs": 7,
+            "pred_docs": 5,
+            "doc_tp": 5,
+            "doc_fp": 0,
+            "doc_fn": 2,
+            "doc_precision": 1.0,
+            "doc_recall": 0.7143,
+            "doc_f1": 0.8333,
+            "seg_pair_f1": 0.7143
+          },
+          "G02": {
+            "support_docs": 7,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_fp": 0,
+            "doc_fn": 3,
+            "doc_precision": 1.0,
+            "doc_recall": 0.5714,
+            "doc_f1": 0.7273,
+            "seg_pair_f1": 0.25
+          },
+          "G03": {
+            "support_docs": 5,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_fp": 0,
+            "doc_fn": 1,
+            "doc_precision": 1.0,
+            "doc_recall": 0.8,
+            "doc_f1": 0.8889,
+            "seg_pair_f1": 0.6667
+          },
+          "G04": {
+            "support_docs": 8,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_fp": 0,
+            "doc_fn": 4,
+            "doc_precision": 1.0,
+            "doc_recall": 0.5,
+            "doc_f1": 0.6667,
+            "seg_pair_f1": 0.5714
+          },
+          "G05": {
+            "support_docs": 8,
+            "pred_docs": 5,
+            "doc_tp": 5,
+            "doc_fp": 0,
+            "doc_fn": 3,
+            "doc_precision": 1.0,
+            "doc_recall": 0.625,
+            "doc_f1": 0.7692,
+            "seg_pair_f1": 0.625
+          },
+          "G06": {
+            "support_docs": 6,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_fp": 0,
+            "doc_fn": 0,
+            "doc_precision": 1.0,
+            "doc_recall": 1.0,
+            "doc_f1": 1.0,
+            "seg_pair_f1": 0.7368
+          },
+          "G07": {
+            "support_docs": 6,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_fp": 0,
+            "doc_fn": 0,
+            "doc_precision": 1.0,
+            "doc_recall": 1.0,
+            "doc_f1": 1.0,
+            "seg_pair_f1": 0.8
+          },
+          "G08": {
+            "support_docs": 6,
+            "pred_docs": 2,
+            "doc_tp": 2,
+            "doc_fp": 0,
+            "doc_fn": 4,
+            "doc_precision": 1.0,
+            "doc_recall": 0.3333,
+            "doc_f1": 0.5,
+            "seg_pair_f1": 0.1538
+          }
+        },
+        "error_cases": {
+          "fp_tc1": [],
+          "fp_tc2": [],
+          "fn": [
+            {
+              "sample_id": "JS-V4-0001",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "cần vài bạn đứng tên bank cty . công cao"
+            },
+            {
+              "sample_id": "JS-V4-0002",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "Vị trí: Cộng tác viên dịch thuật Tiếng Anh\nNếu bạn chưa có tài khoản Tnex Bank, vui lòng vào link sau đăng ký và gửi thông tin đăng nhập cho"
+            },
+            {
+              "sample_id": "JS-V4-0004",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G04"
+              ],
+              "preview": "Người lao động\nSố CCCD/CMND; Họ và tên; Số điện thoại; Email (nếu có); Nhập mã OTP để xác thực"
+            },
+            {
+              "sample_id": "JS-V4-0005",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "kiếm người làm bank ảo theo tên + làm sll"
+            },
+            {
+              "sample_id": "JS-V4-0008",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "Chuc mung ban da trung tuyen vao vi tri CTV duyet ho so online cua tap doan tài chính. Cong viec don gian nhan luong qua vi dt. Click link: "
+            },
+            {
+              "sample_id": "JS-V4-0011",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "STEP [2] Tìm kiếm \" Cổ phiếu SID \" trên GOOGLE\nMở GOOGLE Tìm kiếm \" Cổ phiếu SID \" Sau khi tìm kiếm trên Google Chụp lại màn hình gửi cho ki"
+            },
+            {
+              "sample_id": "JS-V4-0012",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "[LazaDa_Mall] Tuyển gấp nhân viên trực page chốt đơn hàng mỹ phẩm, không yêu cầu kinh nghiệm, tuổi từ 18-30. Nhận việc làm luôn trong ngày: "
+            },
+            {
+              "sample_id": "JS-V4-0014",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G02"
+              ],
+              "preview": "phòng tài chính không thể thanh toán lương cho bạn\nphí kích hoạt giải ngân tương đương 50% tổng số tiền nhận về."
+            },
+            {
+              "sample_id": "JS-V4-0015",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G02"
+              ],
+              "preview": "Bộ nhiệm vụ chất lượng gồm hai đến bốn nhiệm vụ có 5 sự lựa chọn.\nMức 1: nạp tiền: 450.000 VND, hoa hồng: 135.000 VND."
+            },
+            {
+              "sample_id": "JS-V4-0018",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G01"
+              ],
+              "preview": "CẦN TUYỂN NHÂN VIÊN THU CƯỚC VIỄN THÔNG\nYÊU CẦU CÔNG VIỆC\nSố tiền ký quỹ : 20 triệu đồng."
+            },
+            {
+              "sample_id": "JS-V4-0021",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G01"
+              ],
+              "preview": "xác nhận được số tiền chuyển khoản của Gia Sư\nsẽ liên hệ với gia sư để bàn giao lớp dạy."
+            },
+            {
+              "sample_id": "JS-V4-0022",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G02",
+                "G08"
+              ],
+              "preview": "Điều chị cần làm là thả tym vào sản phẩm và chụp lại màn hình gửi lên nhóm [Lưu ý: chỉ gửi 1 tấm hình thả tim sản phẩm đúng với đường link h"
+            },
+            {
+              "sample_id": "JS-V4-0065",
+              "channel": "message",
+              "origin": "grounded_reconstructed",
+              "expected_codes": [
+                "G03"
+              ],
+              "preview": "Ms. Hà (Kế toán): Chào bạn, mình đang làm thủ tục lên bảng lương tháng đầu cho bạn.\nỨng viên: Dạ vâng chị, có cần em bổ sung thêm ảnh chụp t"
+            },
+            {
+              "sample_id": "JS-V4-0066",
+              "channel": "posting",
+              "origin": "grounded_reconstructed",
+              "expected_codes": [
+                "G04"
+              ],
+              "preview": "TUYỂN CỘNG TÁC VIÊN KHẢO SÁT THỊ TRƯỜNG ONLINE - TRẢ LƯƠNG NGÀY\nĐơn vị nghiên cứu thị trường Miền Bắc cần tuyển 30 bạn làm việc trực tuyến t"
+            },
+            {
+              "sample_id": "JS-V4-0068",
+              "channel": "message",
+              "origin": "grounded_reconstructed",
+              "expected_codes": [
+                "G04"
+              ],
+              "preview": "Chị Mai (Kế toán): Chào em, chị đang xử lý khoản trợ cấp thực tập 1.500.000đ tháng đầu cho em.\nỨng viên: Dạ em cảm ơn chị, em dùng ví MoMo s"
+            }
+          ]
+        }
+      },
+      "test_v3_64": {
+        "n": 64,
+        "tp": 18,
+        "fp": 2,
+        "fn": 15,
+        "tn": 29,
+        "precision": 0.9,
+        "recall": 0.5455,
+        "f1": 0.6792,
+        "accuracy": 0.7344,
+        "missed": 15,
+        "false_alarms": 2,
+        "exact_match": 36,
+        "exact_match_rate": 0.5625,
+        "evidence_f1": 0.5,
+        "per_code": {
+          "G01": {
+            "support_docs": 13,
+            "pred_docs": 12,
+            "doc_tp": 10,
+            "doc_f1": 0.8,
+            "evidence_f1": 0.7407
+          },
+          "G02": {
+            "support_docs": 9,
+            "pred_docs": 5,
+            "doc_tp": 5,
+            "doc_f1": 0.7143,
+            "evidence_f1": 0.5385
+          },
+          "G03": {
+            "support_docs": 2,
+            "pred_docs": 1,
+            "doc_tp": 1,
+            "doc_f1": 0.6667,
+            "evidence_f1": 0.5
+          },
+          "G04": {
+            "support_docs": 3,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 2,
+            "pred_docs": 1,
+            "doc_tp": 1,
+            "doc_f1": 0.6667,
+            "evidence_f1": 0.5
+          },
+          "G06": {
+            "support_docs": 2,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G07": {
+            "support_docs": 3,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 4,
+            "pred_docs": 1,
+            "doc_tp": 1,
+            "doc_f1": 0.4,
+            "evidence_f1": 0.4444
+          }
+        }
+      },
+      "v2_subset_30": {
+        "n": 30,
+        "tp": 12,
+        "fp": 2,
+        "fn": 3,
+        "tn": 13,
+        "precision": 0.8571,
+        "recall": 0.8,
+        "f1": 0.8276,
+        "accuracy": 0.8333,
+        "missed": 3,
+        "false_alarms": 2,
+        "exact_match": 20,
+        "exact_match_rate": 0.6667,
+        "evidence_f1": 0.6316,
+        "per_code": {
+          "G01": {
+            "support_docs": 10,
+            "pred_docs": 11,
+            "doc_tp": 9,
+            "doc_f1": 0.8571,
+            "evidence_f1": 0.7826
+          },
+          "G02": {
+            "support_docs": 5,
+            "pred_docs": 3,
+            "doc_tp": 3,
+            "doc_f1": 0.75,
+            "evidence_f1": 0.4615
+          },
+          "G03": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G06": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G07": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 1,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          }
+        }
+      },
+      "cpu_benchmark": {
+        "cold_load_sec": 1.387,
+        "vncorenlp_load_sec": null,
+        "rss_before_load_mb": 74.9,
+        "rss_after_load_mb": 162.4,
+        "max_sampled_rss_mb": 165.8,
+        "os_peak_wset_mb": 172.4,
+        "overall": {
+          "n": 143,
+          "mean_ms": 6.46,
+          "p50_ms": 6.04,
+          "p95_ms": 10.77,
+          "max_ms": 20.83
+        },
+        "by_length": {
+          "short": {
+            "n": 56,
+            "mean_ms": 4.7,
+            "p50_ms": 4.67,
+            "p95_ms": 5.18,
+            "max_ms": 5.86
+          },
+          "medium": {
+            "n": 26,
+            "mean_ms": 5.93,
+            "p50_ms": 6.03,
+            "p95_ms": 6.68,
+            "max_ms": 7.03
+          },
+          "long": {
+            "n": 61,
+            "mean_ms": 8.32,
+            "p50_ms": 7.26,
+            "p95_ms": 14.61,
+            "max_ms": 20.83
+          }
+        },
+        "by_group": {
+          "ood": {
+            "n": 47,
+            "mean_ms": 5.09,
+            "p50_ms": 4.82,
+            "p95_ms": 6.08,
+            "max_ms": 6.79
+          },
+          "tc2_clean": {
+            "n": 45,
+            "mean_ms": 8.37,
+            "p50_ms": 7.67,
+            "p95_ms": 15.12,
+            "max_ms": 20.83
+          },
+          "suspicious": {
+            "n": 51,
+            "mean_ms": 6.06,
+            "p50_ms": 6.52,
+            "p95_ms": 7.31,
+            "max_ms": 7.54
+          }
+        }
+      }
+    },
+    "jobshield-phobert-v4": {
+      "model_key": "jobshield-phobert-v4",
+      "label": "PhoBERT v4 (256 + VnCoreNLP)",
+      "kind": "neural_v4",
+      "validation_parity": {
+        "fp_tc1": 0,
+        "fp_tc2": 0,
+        "tp": 39,
+        "fn": 2,
+        "span_f1": 0.8738,
+        "exact_match": 131,
+        "n": 142,
+        "parity_ok": true
+      },
+      "invariant_violations": 0,
+      "pq_v2": {
+        "n_total": 143,
+        "n_ood": 47,
+        "n_tc2": 45,
+        "n_pos": 51,
+        "tc1": {
+          "fp_tc1": 1,
+          "fpr_tc1": 0.0213,
+          "ood_pass_l1": 2
+        },
+        "tc2": {
+          "fp_tc2": 1,
+          "fpr_tc2": 0.0222
+        },
+        "overall": {
+          "tp": 43,
+          "fp": 2,
+          "fn": 8,
+          "tn": 90,
+          "precision": 0.9556,
+          "recall": 0.8431,
+          "f1": 0.8958,
+          "accuracy": 0.9301,
+          "misses": 8,
+          "false_alarms": 2
+        },
+        "recall_breakdown": {
+          "by_channel": {
+            "message": {
+              "total": 37,
+              "tp": 31,
+              "recall": 0.8378
+            },
+            "posting": {
+              "total": 14,
+              "tp": 12,
+              "recall": 0.8571
+            }
+          },
+          "by_origin": {
+            "grounded_reconstructed": {
+              "total": 28,
+              "tp": 28,
+              "recall": 1.0
+            },
+            "real": {
+              "total": 23,
+              "tp": 15,
+              "recall": 0.6522
+            }
+          },
+          "by_length": {
+            "long": {
+              "total": 25,
+              "tp": 24,
+              "recall": 0.96
+            },
+            "medium": {
+              "total": 11,
+              "tp": 8,
+              "recall": 0.7273
+            },
+            "short": {
+              "total": 15,
+              "tp": 11,
+              "recall": 0.7333
+            }
+          }
+        },
+        "tc4": {
+          "segment_span_precision": 0.6452,
+          "segment_span_recall": 0.5882,
+          "segment_span_f1": 0.6154,
+          "exact_match": 116,
+          "exact_match_rate": 0.8112,
+          "char_micro_precision": 0.815,
+          "char_micro_recall": 0.7409,
+          "char_micro_f1": 0.7762,
+          "clean_spillover_rate": 0.185,
+          "split_cut_inside_span": 0,
+          "exact_code_set_match": 39,
+          "exact_code_set_rate": 0.7647,
+          "core_code_covered": 40,
+          "core_code_covered_rate": 0.7843,
+          "spurious_code_cases": 3,
+          "spurious_code_rate": 0.0588
+        },
+        "per_code": {
+          "G01": {
+            "support_docs": 7,
+            "pred_docs": 8,
+            "doc_tp": 6,
+            "doc_fp": 2,
+            "doc_fn": 1,
+            "doc_precision": 0.75,
+            "doc_recall": 0.8571,
+            "doc_f1": 0.8,
+            "seg_pair_f1": 0.5882
+          },
+          "G02": {
+            "support_docs": 7,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_fp": 0,
+            "doc_fn": 3,
+            "doc_precision": 1.0,
+            "doc_recall": 0.5714,
+            "doc_f1": 0.7273,
+            "seg_pair_f1": 0.1905
+          },
+          "G03": {
+            "support_docs": 5,
+            "pred_docs": 5,
+            "doc_tp": 5,
+            "doc_fp": 0,
+            "doc_fn": 0,
+            "doc_precision": 1.0,
+            "doc_recall": 1.0,
+            "doc_f1": 1.0,
+            "seg_pair_f1": 1.0
+          },
+          "G04": {
+            "support_docs": 8,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_fp": 0,
+            "doc_fn": 2,
+            "doc_precision": 1.0,
+            "doc_recall": 0.75,
+            "doc_f1": 0.8571,
+            "seg_pair_f1": 0.8571
+          },
+          "G05": {
+            "support_docs": 8,
+            "pred_docs": 5,
+            "doc_tp": 5,
+            "doc_fp": 0,
+            "doc_fn": 3,
+            "doc_precision": 1.0,
+            "doc_recall": 0.625,
+            "doc_f1": 0.7692,
+            "seg_pair_f1": 0.7143
+          },
+          "G06": {
+            "support_docs": 6,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_fp": 0,
+            "doc_fn": 0,
+            "doc_precision": 1.0,
+            "doc_recall": 1.0,
+            "doc_f1": 1.0,
+            "seg_pair_f1": 1.0
+          },
+          "G07": {
+            "support_docs": 6,
+            "pred_docs": 7,
+            "doc_tp": 6,
+            "doc_fp": 1,
+            "doc_fn": 0,
+            "doc_precision": 0.8571,
+            "doc_recall": 1.0,
+            "doc_f1": 0.9231,
+            "seg_pair_f1": 0.5455
+          },
+          "G08": {
+            "support_docs": 6,
+            "pred_docs": 4,
+            "doc_tp": 2,
+            "doc_fp": 2,
+            "doc_fn": 4,
+            "doc_precision": 0.5,
+            "doc_recall": 0.3333,
+            "doc_f1": 0.4,
+            "seg_pair_f1": 0.4444
+          }
+        },
+        "error_cases": {
+          "fp_tc1": [
+            {
+              "sample_id": "JS-V4-0006",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G07"
+              ],
+              "preview": "Alo\nMai anh lấy ích tiền em thu xếp nhé\nNếu mà mai thì em chưa có được anh ạ tại là em mới vay để đưa anh rồi ý nên em chưa cho còn chưa đượ"
+            }
+          ],
+          "fp_tc2": [
+            {
+              "sample_id": "JS-V4-0157",
+              "channel": "message",
+              "origin": "hard_negative_real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "Dạ\nChị tham gia thử việc sẽ được mức lương 30.000VND đến 50.000 VND\nDạ"
+            }
+          ],
+          "fn": [
+            {
+              "sample_id": "JS-V4-0002",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "Vị trí: Cộng tác viên dịch thuật Tiếng Anh\nNếu bạn chưa có tài khoản Tnex Bank, vui lòng vào link sau đăng ký và gửi thông tin đăng nhập cho"
+            },
+            {
+              "sample_id": "JS-V4-0004",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G04"
+              ],
+              "preview": "Người lao động\nSố CCCD/CMND; Họ và tên; Số điện thoại; Email (nếu có); Nhập mã OTP để xác thực"
+            },
+            {
+              "sample_id": "JS-V4-0005",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "kiếm người làm bank ảo theo tên + làm sll"
+            },
+            {
+              "sample_id": "JS-V4-0007",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "FPT TUYỂN DỤNG NHÂN VIÊN\nLÀM VIỆC TẠI NHÀ\nMỖI NGÀY LƯƠNG >500,000 -\nKHÔNG CẦN VỐN\n\nLiên hệ ZALO:1903xxxxxxxx"
+            },
+            {
+              "sample_id": "JS-V4-0008",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "Chuc mung ban da trung tuyen vao vi tri CTV duyet ho so online cua tap doan tài chính. Cong viec don gian nhan luong qua vi dt. Click link: "
+            },
+            {
+              "sample_id": "JS-V4-0011",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "STEP [2] Tìm kiếm \" Cổ phiếu SID \" trên GOOGLE\nMở GOOGLE Tìm kiếm \" Cổ phiếu SID \" Sau khi tìm kiếm trên Google Chụp lại màn hình gửi cho ki"
+            },
+            {
+              "sample_id": "JS-V4-0018",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G01"
+              ],
+              "preview": "CẦN TUYỂN NHÂN VIÊN THU CƯỚC VIỄN THÔNG\nYÊU CẦU CÔNG VIỆC\nSố tiền ký quỹ : 20 triệu đồng."
+            },
+            {
+              "sample_id": "JS-V4-0022",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G02",
+                "G08"
+              ],
+              "preview": "Điều chị cần làm là thả tym vào sản phẩm và chụp lại màn hình gửi lên nhóm [Lưu ý: chỉ gửi 1 tấm hình thả tim sản phẩm đúng với đường link h"
+            }
+          ]
+        }
+      },
+      "test_v3_64": {
+        "n": 64,
+        "tp": 25,
+        "fp": 5,
+        "fn": 8,
+        "tn": 26,
+        "precision": 0.8333,
+        "recall": 0.7576,
+        "f1": 0.7937,
+        "accuracy": 0.7969,
+        "missed": 8,
+        "false_alarms": 5,
+        "exact_match": 36,
+        "exact_match_rate": 0.5625,
+        "evidence_f1": 0.5,
+        "per_code": {
+          "G01": {
+            "support_docs": 13,
+            "pred_docs": 11,
+            "doc_tp": 9,
+            "doc_f1": 0.75,
+            "evidence_f1": 0.72
+          },
+          "G02": {
+            "support_docs": 9,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_f1": 0.8,
+            "evidence_f1": 0.6207
+          },
+          "G03": {
+            "support_docs": 2,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 3,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 2,
+            "pred_docs": 2,
+            "doc_tp": 2,
+            "doc_f1": 1.0,
+            "evidence_f1": 0.8
+          },
+          "G06": {
+            "support_docs": 2,
+            "pred_docs": 1,
+            "doc_tp": 1,
+            "doc_f1": 0.6667,
+            "evidence_f1": 0.4
+          },
+          "G07": {
+            "support_docs": 3,
+            "pred_docs": 3,
+            "doc_tp": 3,
+            "doc_f1": 1.0,
+            "evidence_f1": 0.4444
+          },
+          "G08": {
+            "support_docs": 4,
+            "pred_docs": 7,
+            "doc_tp": 3,
+            "doc_f1": 0.5455,
+            "evidence_f1": 0.24
+          }
+        }
+      },
+      "v2_subset_30": {
+        "n": 30,
+        "tp": 14,
+        "fp": 3,
+        "fn": 1,
+        "tn": 12,
+        "precision": 0.8235,
+        "recall": 0.9333,
+        "f1": 0.875,
+        "accuracy": 0.8667,
+        "missed": 1,
+        "false_alarms": 3,
+        "exact_match": 20,
+        "exact_match_rate": 0.6667,
+        "evidence_f1": 0.6364,
+        "per_code": {
+          "G01": {
+            "support_docs": 10,
+            "pred_docs": 11,
+            "doc_tp": 9,
+            "doc_f1": 0.8571,
+            "evidence_f1": 0.8182
+          },
+          "G02": {
+            "support_docs": 5,
+            "pred_docs": 3,
+            "doc_tp": 3,
+            "doc_f1": 0.75,
+            "evidence_f1": 0.4286
+          },
+          "G03": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G06": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G07": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 1,
+            "pred_docs": 3,
+            "doc_tp": 1,
+            "doc_f1": 0.5,
+            "evidence_f1": 0.5
+          }
+        }
+      },
+      "cpu_benchmark": {
+        "cold_load_sec": 5.919,
+        "vncorenlp_load_sec": 0.202,
+        "rss_before_load_mb": 74.9,
+        "rss_after_load_mb": 1017.4,
+        "max_sampled_rss_mb": 1246.1,
+        "os_peak_wset_mb": 1288.6,
+        "overall": {
+          "n": 143,
+          "mean_ms": 323.41,
+          "p50_ms": 302.17,
+          "p95_ms": 870.7,
+          "max_ms": 2279.56
+        },
+        "by_length": {
+          "short": {
+            "n": 56,
+            "mean_ms": 119.15,
+            "p50_ms": 115.35,
+            "p95_ms": 167.28,
+            "max_ms": 190.94
+          },
+          "medium": {
+            "n": 26,
+            "mean_ms": 271.86,
+            "p50_ms": 311.55,
+            "p95_ms": 371.47,
+            "max_ms": 372.9
+          },
+          "long": {
+            "n": 61,
+            "mean_ms": 532.9,
+            "p50_ms": 400.35,
+            "p95_ms": 1244.35,
+            "max_ms": 2279.56
+          }
+        },
+        "by_group": {
+          "ood": {
+            "n": 47,
+            "mean_ms": 177.14,
+            "p50_ms": 128.17,
+            "p95_ms": 366.54,
+            "max_ms": 428.07
+          },
+          "tc2_clean": {
+            "n": 45,
+            "mean_ms": 536.14,
+            "p50_ms": 416.71,
+            "p95_ms": 1256.03,
+            "max_ms": 2279.56
+          },
+          "suspicious": {
+            "n": 51,
+            "mean_ms": 270.51,
+            "p50_ms": 328.59,
+            "p95_ms": 414.76,
+            "max_ms": 443.95
+          }
+        }
+      }
+    },
+    "jobshield-xlmr-v4": {
+      "model_key": "jobshield-xlmr-v4",
+      "label": "XLM-RoBERTa v4 (512)",
+      "kind": "neural_v4",
+      "validation_parity": {
+        "fp_tc1": 0,
+        "fp_tc2": 2,
+        "tp": 40,
+        "fn": 1,
+        "span_f1": 0.7719,
+        "exact_match": 125,
+        "n": 142,
+        "parity_ok": true
+      },
+      "invariant_violations": 0,
+      "pq_v2": {
+        "n_total": 143,
+        "n_ood": 47,
+        "n_tc2": 45,
+        "n_pos": 51,
+        "tc1": {
+          "fp_tc1": 1,
+          "fpr_tc1": 0.0213,
+          "ood_pass_l1": 2
+        },
+        "tc2": {
+          "fp_tc2": 0,
+          "fpr_tc2": 0.0
+        },
+        "overall": {
+          "tp": 47,
+          "fp": 1,
+          "fn": 4,
+          "tn": 91,
+          "precision": 0.9792,
+          "recall": 0.9216,
+          "f1": 0.9495,
+          "accuracy": 0.965,
+          "misses": 4,
+          "false_alarms": 1
+        },
+        "recall_breakdown": {
+          "by_channel": {
+            "message": {
+              "total": 37,
+              "tp": 34,
+              "recall": 0.9189
+            },
+            "posting": {
+              "total": 14,
+              "tp": 13,
+              "recall": 0.9286
+            }
+          },
+          "by_origin": {
+            "grounded_reconstructed": {
+              "total": 28,
+              "tp": 28,
+              "recall": 1.0
+            },
+            "real": {
+              "total": 23,
+              "tp": 19,
+              "recall": 0.8261
+            }
+          },
+          "by_length": {
+            "long": {
+              "total": 25,
+              "tp": 25,
+              "recall": 1.0
+            },
+            "medium": {
+              "total": 11,
+              "tp": 9,
+              "recall": 0.8182
+            },
+            "short": {
+              "total": 15,
+              "tp": 13,
+              "recall": 0.8667
+            }
+          }
+        },
+        "tc4": {
+          "segment_span_precision": 0.6301,
+          "segment_span_recall": 0.6765,
+          "segment_span_f1": 0.6525,
+          "exact_match": 117,
+          "exact_match_rate": 0.8182,
+          "char_micro_precision": 0.8229,
+          "char_micro_recall": 0.8631,
+          "char_micro_f1": 0.8425,
+          "clean_spillover_rate": 0.1771,
+          "split_cut_inside_span": 0,
+          "exact_code_set_match": 39,
+          "exact_code_set_rate": 0.7647,
+          "core_code_covered": 42,
+          "core_code_covered_rate": 0.8235,
+          "spurious_code_cases": 6,
+          "spurious_code_rate": 0.1176
+        },
+        "per_code": {
+          "G01": {
+            "support_docs": 7,
+            "pred_docs": 10,
+            "doc_tp": 7,
+            "doc_fp": 3,
+            "doc_fn": 0,
+            "doc_precision": 0.7,
+            "doc_recall": 1.0,
+            "doc_f1": 0.8235,
+            "seg_pair_f1": 0.7273
+          },
+          "G02": {
+            "support_docs": 7,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_fp": 0,
+            "doc_fn": 3,
+            "doc_precision": 1.0,
+            "doc_recall": 0.5714,
+            "doc_f1": 0.7273,
+            "seg_pair_f1": 0.3077
+          },
+          "G03": {
+            "support_docs": 5,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_fp": 0,
+            "doc_fn": 1,
+            "doc_precision": 1.0,
+            "doc_recall": 0.8,
+            "doc_f1": 0.8889,
+            "seg_pair_f1": 0.8889
+          },
+          "G04": {
+            "support_docs": 8,
+            "pred_docs": 8,
+            "doc_tp": 7,
+            "doc_fp": 1,
+            "doc_fn": 1,
+            "doc_precision": 0.875,
+            "doc_recall": 0.875,
+            "doc_f1": 0.875,
+            "seg_pair_f1": 0.8235
+          },
+          "G05": {
+            "support_docs": 8,
+            "pred_docs": 6,
+            "doc_tp": 5,
+            "doc_fp": 1,
+            "doc_fn": 3,
+            "doc_precision": 0.8333,
+            "doc_recall": 0.625,
+            "doc_f1": 0.7143,
+            "seg_pair_f1": 0.6667
+          },
+          "G06": {
+            "support_docs": 6,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_fp": 0,
+            "doc_fn": 0,
+            "doc_precision": 1.0,
+            "doc_recall": 1.0,
+            "doc_f1": 1.0,
+            "seg_pair_f1": 0.9333
+          },
+          "G07": {
+            "support_docs": 6,
+            "pred_docs": 7,
+            "doc_tp": 6,
+            "doc_fp": 1,
+            "doc_fn": 0,
+            "doc_precision": 0.8571,
+            "doc_recall": 1.0,
+            "doc_f1": 0.9231,
+            "seg_pair_f1": 0.6316
+          },
+          "G08": {
+            "support_docs": 6,
+            "pred_docs": 4,
+            "doc_tp": 3,
+            "doc_fp": 1,
+            "doc_fn": 3,
+            "doc_precision": 0.75,
+            "doc_recall": 0.5,
+            "doc_f1": 0.6,
+            "seg_pair_f1": 0.5556
+          }
+        },
+        "error_cases": {
+          "fp_tc1": [
+            {
+              "sample_id": "JS-V4-0006",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G07"
+              ],
+              "preview": "Alo\nMai anh lấy ích tiền em thu xếp nhé\nNếu mà mai thì em chưa có được anh ạ tại là em mới vay để đưa anh rồi ý nên em chưa cho còn chưa đượ"
+            }
+          ],
+          "fp_tc2": [],
+          "fn": [
+            {
+              "sample_id": "JS-V4-0001",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "cần vài bạn đứng tên bank cty . công cao"
+            },
+            {
+              "sample_id": "JS-V4-0007",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "FPT TUYỂN DỤNG NHÂN VIÊN\nLÀM VIỆC TẠI NHÀ\nMỖI NGÀY LƯƠNG >500,000 -\nKHÔNG CẦN VỐN\n\nLiên hệ ZALO:1903xxxxxxxx"
+            },
+            {
+              "sample_id": "JS-V4-0011",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "STEP [2] Tìm kiếm \" Cổ phiếu SID \" trên GOOGLE\nMở GOOGLE Tìm kiếm \" Cổ phiếu SID \" Sau khi tìm kiếm trên Google Chụp lại màn hình gửi cho ki"
+            },
+            {
+              "sample_id": "JS-V4-0015",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G02"
+              ],
+              "preview": "Bộ nhiệm vụ chất lượng gồm hai đến bốn nhiệm vụ có 5 sự lựa chọn.\nMức 1: nạp tiền: 450.000 VND, hoa hồng: 135.000 VND."
+            }
+          ]
+        }
+      },
+      "test_v3_64": {
+        "n": 64,
+        "tp": 24,
+        "fp": 3,
+        "fn": 9,
+        "tn": 28,
+        "precision": 0.8889,
+        "recall": 0.7273,
+        "f1": 0.8,
+        "accuracy": 0.8125,
+        "missed": 9,
+        "false_alarms": 3,
+        "exact_match": 35,
+        "exact_match_rate": 0.5469,
+        "evidence_f1": 0.4545,
+        "per_code": {
+          "G01": {
+            "support_docs": 13,
+            "pred_docs": 12,
+            "doc_tp": 7,
+            "doc_f1": 0.56,
+            "evidence_f1": 0.5333
+          },
+          "G02": {
+            "support_docs": 9,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_f1": 0.6154,
+            "evidence_f1": 0.5
+          },
+          "G03": {
+            "support_docs": 2,
+            "pred_docs": 1,
+            "doc_tp": 1,
+            "doc_f1": 0.6667,
+            "evidence_f1": 0.8
+          },
+          "G04": {
+            "support_docs": 3,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 2,
+            "pred_docs": 4,
+            "doc_tp": 2,
+            "doc_f1": 0.6667,
+            "evidence_f1": 0.5714
+          },
+          "G06": {
+            "support_docs": 2,
+            "pred_docs": 1,
+            "doc_tp": 1,
+            "doc_f1": 0.6667,
+            "evidence_f1": 0.4
+          },
+          "G07": {
+            "support_docs": 3,
+            "pred_docs": 2,
+            "doc_tp": 1,
+            "doc_f1": 0.4,
+            "evidence_f1": 0.4444
+          },
+          "G08": {
+            "support_docs": 4,
+            "pred_docs": 5,
+            "doc_tp": 2,
+            "doc_f1": 0.4444,
+            "evidence_f1": 0.2609
+          }
+        }
+      },
+      "v2_subset_30": {
+        "n": 30,
+        "tp": 11,
+        "fp": 3,
+        "fn": 4,
+        "tn": 12,
+        "precision": 0.7857,
+        "recall": 0.7333,
+        "f1": 0.7586,
+        "accuracy": 0.7667,
+        "missed": 4,
+        "false_alarms": 3,
+        "exact_match": 17,
+        "exact_match_rate": 0.5667,
+        "evidence_f1": 0.5957,
+        "per_code": {
+          "G01": {
+            "support_docs": 10,
+            "pred_docs": 9,
+            "doc_tp": 7,
+            "doc_f1": 0.7368,
+            "evidence_f1": 0.6957
+          },
+          "G02": {
+            "support_docs": 5,
+            "pred_docs": 2,
+            "doc_tp": 2,
+            "doc_f1": 0.5714,
+            "evidence_f1": 0.5
+          },
+          "G03": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G06": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G07": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 1,
+            "pred_docs": 4,
+            "doc_tp": 1,
+            "doc_f1": 0.4,
+            "evidence_f1": 0.5
+          }
+        }
+      },
+      "cpu_benchmark": {
+        "cold_load_sec": 9.568,
+        "vncorenlp_load_sec": null,
+        "rss_before_load_mb": 74.8,
+        "rss_after_load_mb": 1723.4,
+        "max_sampled_rss_mb": 1758.9,
+        "os_peak_wset_mb": 2212.1,
+        "overall": {
+          "n": 143,
+          "mean_ms": 328.27,
+          "p50_ms": 295.83,
+          "p95_ms": 729.26,
+          "max_ms": 1564.45
+        },
+        "by_length": {
+          "short": {
+            "n": 56,
+            "mean_ms": 122.5,
+            "p50_ms": 123.51,
+            "p95_ms": 166.81,
+            "max_ms": 279.44
+          },
+          "medium": {
+            "n": 26,
+            "mean_ms": 297.91,
+            "p50_ms": 333.9,
+            "p95_ms": 396.18,
+            "max_ms": 407.79
+          },
+          "long": {
+            "n": 61,
+            "mean_ms": 530.12,
+            "p50_ms": 440.87,
+            "p95_ms": 1428.71,
+            "max_ms": 1564.45
+          }
+        },
+        "by_group": {
+          "ood": {
+            "n": 47,
+            "mean_ms": 188.0,
+            "p50_ms": 140.55,
+            "p95_ms": 384.81,
+            "max_ms": 422.03
+          },
+          "tc2_clean": {
+            "n": 45,
+            "mean_ms": 504.81,
+            "p50_ms": 461.39,
+            "p95_ms": 1518.42,
+            "max_ms": 1564.45
+          },
+          "suspicious": {
+            "n": 51,
+            "mean_ms": 301.78,
+            "p50_ms": 363.21,
+            "p95_ms": 460.73,
+            "max_ms": 567.54
+          }
+        }
+      }
+    },
+    "jobshield-mdeberta-v4": {
+      "model_key": "jobshield-mdeberta-v4",
+      "label": "mDeBERTa-v3 v4 (512)",
+      "kind": "neural_v4",
+      "validation_parity": {
+        "fp_tc1": 1,
+        "fp_tc2": 0,
+        "tp": 33,
+        "fn": 8,
+        "span_f1": 0.7826,
+        "exact_match": 125,
+        "n": 142,
+        "parity_ok": true
+      },
+      "invariant_violations": 0,
+      "pq_v2": {
+        "n_total": 143,
+        "n_ood": 47,
+        "n_tc2": 45,
+        "n_pos": 51,
+        "tc1": {
+          "fp_tc1": 1,
+          "fpr_tc1": 0.0213,
+          "ood_pass_l1": 5
+        },
+        "tc2": {
+          "fp_tc2": 1,
+          "fpr_tc2": 0.0222
+        },
+        "overall": {
+          "tp": 40,
+          "fp": 2,
+          "fn": 11,
+          "tn": 90,
+          "precision": 0.9524,
+          "recall": 0.7843,
+          "f1": 0.8602,
+          "accuracy": 0.9091,
+          "misses": 11,
+          "false_alarms": 2
+        },
+        "recall_breakdown": {
+          "by_channel": {
+            "message": {
+              "total": 37,
+              "tp": 29,
+              "recall": 0.7838
+            },
+            "posting": {
+              "total": 14,
+              "tp": 11,
+              "recall": 0.7857
+            }
+          },
+          "by_origin": {
+            "grounded_reconstructed": {
+              "total": 28,
+              "tp": 26,
+              "recall": 0.9286
+            },
+            "real": {
+              "total": 23,
+              "tp": 14,
+              "recall": 0.6087
+            }
+          },
+          "by_length": {
+            "long": {
+              "total": 25,
+              "tp": 22,
+              "recall": 0.88
+            },
+            "medium": {
+              "total": 11,
+              "tp": 8,
+              "recall": 0.7273
+            },
+            "short": {
+              "total": 15,
+              "tp": 10,
+              "recall": 0.6667
+            }
+          }
+        },
+        "tc4": {
+          "segment_span_precision": 0.6066,
+          "segment_span_recall": 0.5441,
+          "segment_span_f1": 0.5736,
+          "exact_match": 115,
+          "exact_match_rate": 0.8042,
+          "char_micro_precision": 0.8445,
+          "char_micro_recall": 0.6804,
+          "char_micro_f1": 0.7536,
+          "clean_spillover_rate": 0.1555,
+          "split_cut_inside_span": 0,
+          "exact_code_set_match": 33,
+          "exact_code_set_rate": 0.6471,
+          "core_code_covered": 35,
+          "core_code_covered_rate": 0.6863,
+          "spurious_code_cases": 6,
+          "spurious_code_rate": 0.1176
+        },
+        "per_code": {
+          "G01": {
+            "support_docs": 7,
+            "pred_docs": 7,
+            "doc_tp": 4,
+            "doc_fp": 3,
+            "doc_fn": 3,
+            "doc_precision": 0.5714,
+            "doc_recall": 0.5714,
+            "doc_f1": 0.5714,
+            "seg_pair_f1": 0.5556
+          },
+          "G02": {
+            "support_docs": 7,
+            "pred_docs": 3,
+            "doc_tp": 3,
+            "doc_fp": 0,
+            "doc_fn": 4,
+            "doc_precision": 1.0,
+            "doc_recall": 0.4286,
+            "doc_f1": 0.6,
+            "seg_pair_f1": 0.25
+          },
+          "G03": {
+            "support_docs": 5,
+            "pred_docs": 4,
+            "doc_tp": 3,
+            "doc_fp": 1,
+            "doc_fn": 2,
+            "doc_precision": 0.75,
+            "doc_recall": 0.6,
+            "doc_f1": 0.6667,
+            "seg_pair_f1": 0.6667
+          },
+          "G04": {
+            "support_docs": 8,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_fp": 0,
+            "doc_fn": 2,
+            "doc_precision": 1.0,
+            "doc_recall": 0.75,
+            "doc_f1": 0.8571,
+            "seg_pair_f1": 0.8571
+          },
+          "G05": {
+            "support_docs": 8,
+            "pred_docs": 4,
+            "doc_tp": 4,
+            "doc_fp": 0,
+            "doc_fn": 4,
+            "doc_precision": 1.0,
+            "doc_recall": 0.5,
+            "doc_f1": 0.6667,
+            "seg_pair_f1": 0.6667
+          },
+          "G06": {
+            "support_docs": 6,
+            "pred_docs": 6,
+            "doc_tp": 6,
+            "doc_fp": 0,
+            "doc_fn": 0,
+            "doc_precision": 1.0,
+            "doc_recall": 1.0,
+            "doc_f1": 1.0,
+            "seg_pair_f1": 0.8
+          },
+          "G07": {
+            "support_docs": 6,
+            "pred_docs": 7,
+            "doc_tp": 6,
+            "doc_fp": 1,
+            "doc_fn": 0,
+            "doc_precision": 0.8571,
+            "doc_recall": 1.0,
+            "doc_f1": 0.9231,
+            "seg_pair_f1": 0.75
+          },
+          "G08": {
+            "support_docs": 6,
+            "pred_docs": 6,
+            "doc_tp": 3,
+            "doc_fp": 3,
+            "doc_fn": 3,
+            "doc_precision": 0.5,
+            "doc_recall": 0.5,
+            "doc_f1": 0.5,
+            "seg_pair_f1": 0.381
+          }
+        },
+        "error_cases": {
+          "fp_tc1": [
+            {
+              "sample_id": "JS-V4-0006",
+              "channel": "ood",
+              "origin": "real",
+              "predicted_codes": [
+                "G07"
+              ],
+              "preview": "Alo\nMai anh lấy ích tiền em thu xếp nhé\nNếu mà mai thì em chưa có được anh ạ tại là em mới vay để đưa anh rồi ý nên em chưa cho còn chưa đượ"
+            }
+          ],
+          "fp_tc2": [
+            {
+              "sample_id": "JS-V4-0157",
+              "channel": "message",
+              "origin": "hard_negative_real",
+              "predicted_codes": [
+                "G08"
+              ],
+              "preview": "Dạ\nChị tham gia thử việc sẽ được mức lương 30.000VND đến 50.000 VND\nDạ"
+            }
+          ],
+          "fn": [
+            {
+              "sample_id": "JS-V4-0002",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "Vị trí: Cộng tác viên dịch thuật Tiếng Anh\nNếu bạn chưa có tài khoản Tnex Bank, vui lòng vào link sau đăng ký và gửi thông tin đăng nhập cho"
+            },
+            {
+              "sample_id": "JS-V4-0004",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G04"
+              ],
+              "preview": "Người lao động\nSố CCCD/CMND; Họ và tên; Số điện thoại; Email (nếu có); Nhập mã OTP để xác thực"
+            },
+            {
+              "sample_id": "JS-V4-0005",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "kiếm người làm bank ảo theo tên + làm sll"
+            },
+            {
+              "sample_id": "JS-V4-0010",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G01"
+              ],
+              "preview": "Sau khi nhận chuyển khoản, Trung tâm sẽ gửi thông tin PH cho gia sư liên hệ ngay"
+            },
+            {
+              "sample_id": "JS-V4-0011",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "STEP [2] Tìm kiếm \" Cổ phiếu SID \" trên GOOGLE\nMở GOOGLE Tìm kiếm \" Cổ phiếu SID \" Sau khi tìm kiếm trên Google Chụp lại màn hình gửi cho ki"
+            },
+            {
+              "sample_id": "JS-V4-0012",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G08"
+              ],
+              "preview": "[LazaDa_Mall] Tuyển gấp nhân viên trực page chốt đơn hàng mỹ phẩm, không yêu cầu kinh nghiệm, tuổi từ 18-30. Nhận việc làm luôn trong ngày: "
+            },
+            {
+              "sample_id": "JS-V4-0013",
+              "channel": "posting",
+              "origin": "real",
+              "expected_codes": [
+                "G01"
+              ],
+              "preview": "Tuyển nhân viên Giao hàng tại Tp. HCM\nkhi nhân việc vị trí này phải kí quỹ và mức ký quỹ là 5.000.000đ"
+            },
+            {
+              "sample_id": "JS-V4-0022",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G02",
+                "G08"
+              ],
+              "preview": "Điều chị cần làm là thả tym vào sản phẩm và chụp lại màn hình gửi lên nhóm [Lưu ý: chỉ gửi 1 tấm hình thả tim sản phẩm đúng với đường link h"
+            },
+            {
+              "sample_id": "JS-V4-0032",
+              "channel": "message",
+              "origin": "real",
+              "expected_codes": [
+                "G02"
+              ],
+              "preview": "Đơn Nhiệm vụ 2: nhóm phúc lợi 30tr\n1,Nạp tiền 50.000.000 vnd, hoa hồng nhận được .17.500.000 vnd\n2,Nạp tiền 60.000.000 vnd, hoa hồng nhận đư"
+            },
+            {
+              "sample_id": "JS-V4-0068",
+              "channel": "message",
+              "origin": "grounded_reconstructed",
+              "expected_codes": [
+                "G04"
+              ],
+              "preview": "Chị Mai (Kế toán): Chào em, chị đang xử lý khoản trợ cấp thực tập 1.500.000đ tháng đầu cho em.\nỨng viên: Dạ em cảm ơn chị, em dùng ví MoMo s"
+            },
+            {
+              "sample_id": "JS-V4-0097",
+              "channel": "message",
+              "origin": "grounded_reconstructed",
+              "expected_codes": [
+                "G05"
+              ],
+              "preview": "Chị Hoa (Điều phối viên): Chào em, hồ sơ ứng tuyển vị trí trợ lý thu chi từ xa cho chuỗi tiệm bánh ngọt của em đã được duyệt.\nỨng viên: Dạ e"
+            }
+          ]
+        }
+      },
+      "test_v3_64": {
+        "n": 64,
+        "tp": 15,
+        "fp": 1,
+        "fn": 18,
+        "tn": 30,
+        "precision": 0.9375,
+        "recall": 0.4545,
+        "f1": 0.6122,
+        "accuracy": 0.7031,
+        "missed": 18,
+        "false_alarms": 1,
+        "exact_match": 33,
+        "exact_match_rate": 0.5156,
+        "evidence_f1": 0.3673,
+        "per_code": {
+          "G01": {
+            "support_docs": 13,
+            "pred_docs": 9,
+            "doc_tp": 5,
+            "doc_f1": 0.4545,
+            "evidence_f1": 0.3571
+          },
+          "G02": {
+            "support_docs": 9,
+            "pred_docs": 5,
+            "doc_tp": 5,
+            "doc_f1": 0.7143,
+            "evidence_f1": 0.6
+          },
+          "G03": {
+            "support_docs": 2,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 3,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 2,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G06": {
+            "support_docs": 2,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G07": {
+            "support_docs": 3,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 4,
+            "pred_docs": 3,
+            "doc_tp": 2,
+            "doc_f1": 0.5714,
+            "evidence_f1": 0.381
+          }
+        }
+      },
+      "v2_subset_30": {
+        "n": 30,
+        "tp": 9,
+        "fp": 1,
+        "fn": 6,
+        "tn": 14,
+        "precision": 0.9,
+        "recall": 0.6,
+        "f1": 0.72,
+        "accuracy": 0.7667,
+        "missed": 6,
+        "false_alarms": 1,
+        "exact_match": 16,
+        "exact_match_rate": 0.5333,
+        "evidence_f1": 0.4762,
+        "per_code": {
+          "G01": {
+            "support_docs": 10,
+            "pred_docs": 7,
+            "doc_tp": 5,
+            "doc_f1": 0.5882,
+            "evidence_f1": 0.4545
+          },
+          "G02": {
+            "support_docs": 5,
+            "pred_docs": 3,
+            "doc_tp": 3,
+            "doc_f1": 0.75,
+            "evidence_f1": 0.5882
+          },
+          "G03": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G04": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G05": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G06": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G07": {
+            "support_docs": 0,
+            "pred_docs": 0,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          },
+          "G08": {
+            "support_docs": 1,
+            "pred_docs": 1,
+            "doc_tp": 0,
+            "doc_f1": 0.0,
+            "evidence_f1": 0.0
+          }
+        }
+      },
+      "cpu_benchmark": {
+        "cold_load_sec": 10.893,
+        "vncorenlp_load_sec": null,
+        "rss_before_load_mb": 74.7,
+        "rss_after_load_mb": 1645.1,
+        "max_sampled_rss_mb": 1860.5,
+        "os_peak_wset_mb": 2134.4,
+        "overall": {
+          "n": 143,
+          "mean_ms": 858.43,
+          "p50_ms": 459.1,
+          "p95_ms": 2881.24,
+          "max_ms": 4147.14
+        },
+        "by_length": {
+          "short": {
+            "n": 56,
+            "mean_ms": 237.26,
+            "p50_ms": 230.69,
+            "p95_ms": 378.51,
+            "max_ms": 466.16
+          },
+          "medium": {
+            "n": 26,
+            "mean_ms": 584.48,
+            "p50_ms": 668.83,
+            "p95_ms": 972.09,
+            "max_ms": 1055.75
+          },
+          "long": {
+            "n": 61,
+            "mean_ms": 1545.46,
+            "p50_ms": 1091.61,
+            "p95_ms": 3154.59,
+            "max_ms": 4147.14
+          }
+        },
+        "by_group": {
+          "ood": {
+            "n": 47,
+            "mean_ms": 299.97,
+            "p50_ms": 284.48,
+            "p95_ms": 618.26,
+            "max_ms": 1091.61
+          },
+          "tc2_clean": {
+            "n": 45,
+            "mean_ms": 1656.16,
+            "p50_ms": 1256.8,
+            "p95_ms": 3707.02,
+            "max_ms": 4147.14
+          },
+          "suspicious": {
+            "n": 51,
+            "mean_ms": 669.22,
+            "p50_ms": 699.85,
+            "p95_ms": 1200.37,
+            "max_ms": 1386.17
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, v4-xlmr]
   pull_request:
-    branches: [main, master]
+    branches: [main, master, v4-xlmr]
 
 jobs:
   backend:
@@ -33,7 +33,7 @@ jobs:
           cache-dependency-path: "services/ai/requirements*.txt"
       - run: |
           python -m pip install --upgrade pip
-          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-phobert.txt
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-neural.txt
       - run: python -m pytest tests -q
 
   frontend:

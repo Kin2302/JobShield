@@ -1,6 +1,8 @@
-import json
-import os
-from pathlib import Path
+from __future__ import annotations
+
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from unittest.mock import Mock
 
 import pytest
@@ -8,84 +10,95 @@ from fastapi.testclient import TestClient
 
 import main
 
-
-POSTING = {
-    "id": "c1",
-    "type": "posting",
-    "speaker": "unknown",
-    "text": "  Tuyển nhân viên bán thời gian.  ",
-}
-
-MESSAGE = {
-    "id": "c2",
-    "type": "message",
-    "speaker": "recruiter",
-    "text": "Nhà tuyển dụng: Em chuyển tiền cọc trước nhé.",
-}
-
-UNKNOWN_TYPE = {
-    "id": "c3",
-    "type": "unknown",
-    "speaker": "unknown",
-    "text": "Nộp phí hồ sơ 500.000đ để giữ suất.",
-}
+S1 = {"id": "c1", "text": "Tuyển nhân viên bán thời gian."}
+S2 = {"id": "c2", "text": "Nhà tuyển dụng: Em chuyển tiền cọc trước nhé."}
+RAW_TWO = f"{S1['text']}\n{S2['text']}"
 
 
 @pytest.fixture
 def api(monkeypatch):
     classifier = Mock()
-    classifier.model_name = "phobert-v3-typeA"
+    classifier.model_name = "jobshield-xlmr-v4"
     load = Mock(return_value=classifier)
-    monkeypatch.setattr(main, "PhoBertV3TypeAClassifier", load)
-    monkeypatch.setenv("JOBSHIELD_MODEL_DIR", "test-model-dir")
-    monkeypatch.setenv("JOBSHIELD_VNCORENLP_DIR", "test-segmenter")
+    monkeypatch.setattr(main, "JobShieldV4Classifier", load)
+    monkeypatch.setenv("JOBSHIELD_MODEL_DIR", "test-xlmr-v4-dir")
 
     with TestClient(main.app) as client:
         yield client, classifier, load
 
 
-def test_health_endpoint_reports_model_name(api):
+def test_health_endpoint_reports_v4_model_name(api):
     client, _, _ = api
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "ok", "model": "phobert-v3-typeA"}
+    assert response.json() == {"status": "ok", "model": "jobshield-xlmr-v4"}
 
 
-@pytest.mark.parametrize("prediction", [
-    {"label": "not_detected", "findings": []},
-    {
-        "label": "suspicious",
-        "findings": [{"code": "G01", "evidence_sentence_ids": ["c2"]}],
-    },
-])
-def test_analyze_preserves_sentences_and_returns_findings(api, prediction):
+@pytest.mark.parametrize(
+    "prediction",
+    [
+        {"label": "not_detected", "findings": []},
+        {
+            "label": "suspicious",
+            "findings": [{"code": "G01", "evidence_sentence_ids": ["c2"]}],
+        },
+    ],
+)
+def test_analyze_accepts_raw_text_and_sentences(api, prediction):
     client, classifier, load = api
     classifier.predict.return_value = prediction
-    sentences = [POSTING, MESSAGE, UNKNOWN_TYPE]
 
-    for _ in range(2):
-        response = client.post("/analyze", json={"sentences": sentences})
-        assert response.status_code == 200
-        assert response.json() == prediction
-
+    response = client.post(
+        "/analyze",
+        json={"raw_text": RAW_TWO, "sentences": [S1, S2]},
+    )
+    assert response.status_code == 200
+    assert response.json() == prediction
     load.assert_called_once()
-    assert classifier.predict.call_count == 2
-    classifier.predict.assert_called_with(sentences)
+    classifier.predict.assert_called_once()
+    kwargs = classifier.predict.call_args.kwargs
+    assert kwargs["raw_text"] == RAW_TWO
+    assert len(kwargs["sentences"]) == 2
+    assert kwargs["sentences"][0]["id"] == "c1"
+    assert kwargs["sentences"][1]["text"] == S2["text"]
 
 
-@pytest.mark.parametrize("body", [
-    {"text": "Nội dung theo hợp đồng cũ."},
-    {"sentences": []},
-    {"sentences": [POSTING, POSTING]},
-    {"sentences": [{**POSTING, "id": " "}]},
-    {"sentences": [{**POSTING, "text": " "}]},
-    {"sentences": [{**POSTING, "type": "sms"}]},
-    {"sentences": [{**POSTING, "speaker": "sender"}]},
-    {"sentences": [{"id": "c1", "text": "Thiếu loại và vai."}]},
-    {"sentences": [{**POSTING, "text": "x" * 2001}]},
-    {"sentences": [{**POSTING, "text": "Tin\x00ẩn"}]},
-    {"sentences": [{**POSTING, "id": f"c{i}"} for i in range(151)]},
-])
+def test_analyze_accepts_raw_text_only_and_10000_char_single_sentence(api):
+    client, classifier, _ = api
+    classifier.predict.return_value = {"label": "not_detected", "findings": []}
+
+    r1 = client.post("/analyze", json={"raw_text": "Tuyển nhân viên văn phòng."})
+    assert r1.status_code == 200
+
+    long_sentence = "a" * 10_000
+    r2 = client.post(
+        "/analyze",
+        json={
+            "raw_text": long_sentence,
+            "sentences": [{"id": "c1", "text": long_sentence}],
+        },
+    )
+    assert r2.status_code == 200
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {},
+        {"raw_text": "   "},
+        {"raw_text": "a" * 10_001},
+        {"raw_text": "Tin\x00ẩn"},
+        {"sentences": []},
+        {"sentences": [S1, S1]},
+        {"sentences": [{"id": " ", "text": "Hợp lệ."}]},
+        {"sentences": [{"id": "c1", "text": "   "}]},
+        {"sentences": [{"id": "c1", "text": "Tin\x00ẩn"}]},
+        {"sentences": [{"id": "c1", "text": "x" * 10_001}]},
+        {"sentences": [{"id": f"c{i}", "text": "a"} for i in range(501)]},
+        {"sentences": [{"id": "c1", "text": "a" * 5001}, {"id": "c2", "text": "b" * 5000}]},
+        {"raw_text": "Câu một. Câu hai.", "sentences": [{"id": "c1", "text": "Sai lệch."}]},
+    ],
+)
 def test_invalid_request_stops_before_prediction(api, body):
     client, classifier, _ = api
 
@@ -95,38 +108,29 @@ def test_invalid_request_stops_before_prediction(api, body):
     classifier.predict.assert_not_called()
 
 
-def test_phobert_v3_typeA_parity_with_evaluation_pipeline():
-    repo_root = Path(__file__).resolve().parents[3]
-    model_dir = repo_root / "models" / "v3" / "jobshield-phobert-v3-typeA"
-    vncorenlp_dir = repo_root / "models" / "vncorenlp"
-    test_jsonl = repo_root.parent / "data" / "v3" / "test.jsonl"
-    if not (model_dir.exists() and vncorenlp_dir.exists() and test_jsonl.exists()):
-        pytest.skip("Thiếu checkpoint v3, VnCoreNLP hoặc data/v3/test.jsonl.")
+def test_concurrent_requests_are_serialized_by_infer_lock(api):
+    client, classifier, _ = api
+    counter_lock = threading.Lock()
+    in_flight = 0
+    max_concurrent = 0
 
-    if not os.environ.get("JAVA_HOME"):
-        default_jdk = Path("C:/Program Files/Microsoft/jdk-21.0.13.21-hotspot")
-        if default_jdk.exists():
-            os.environ["JAVA_HOME"] = str(default_jdk)
+    def slow_predict(**_kwargs):
+        nonlocal in_flight, max_concurrent
+        with counter_lock:
+            in_flight += 1
+            max_concurrent = max(max_concurrent, in_flight)
+        time.sleep(0.08)
+        with counter_lock:
+            in_flight -= 1
+        return {"label": "not_detected", "findings": []}
 
-    from phobert_v3_inference import PhoBertV3TypeAClassifier
+    classifier.predict.side_effect = slow_predict
 
-    classifier = PhoBertV3TypeAClassifier(model_dir=model_dir, segmenter_dir=vncorenlp_dir)
-    rows = [json.loads(line) for line in test_jsonl.read_text(encoding="utf-8").splitlines()][:6]
+    def post_once(idx: int):
+        return client.post("/analyze", json={"raw_text": f"Tin tuyển dụng số {idx}."})
 
-    for row in rows:
-        doc_type = row["input"]["type"]
-        sents = [
-            {
-                "id": s["id"],
-                "type": doc_type,
-                "speaker": s.get("speaker", "unknown"),
-                "text": s["text"],
-            }
-            for s in row["input"]["sentences"]
-        ]
-        pred = classifier.predict(sents)
-        assert pred["label"] in {"suspicious", "not_detected"}
-        assert (pred["label"] == "suspicious") == (len(pred["findings"]) > 0)
-        for finding in pred["findings"]:
-            assert finding["code"] in {"G01", "G02", "G03", "G04", "G05", "G06", "G07", "G08"}
-            assert len(finding["evidence_sentence_ids"]) > 0
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        responses = list(pool.map(post_once, range(4)))
+
+    assert all(r.status_code == 200 for r in responses)
+    assert max_concurrent == 1

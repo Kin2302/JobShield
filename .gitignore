@@ -30,6 +30,7 @@ coverage/
 
 # Local tools and temporary files
 /tmp/
+repomix-output.xml
 **/bin/
 **/obj/
 backend/.vs/

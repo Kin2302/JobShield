@@ -50,8 +50,12 @@ Kiểm thử toàn bộ và dừng dịch vụ:
 dotnet test backend/JobShield.slnx -c Release
 Push-Location services/ai; .\.venv\Scripts\python.exe -m pytest tests -q; Pop-Location
 .\services\ai\.venv\Scripts\python.exe -m pytest tests/test_demo.py -q
+.\services\ai\.venv\Scripts\python.exe -m pytest tests/security -v
+.\services\ai\.venv\Scripts\python.exe tests/evaluation/w07-nfr/measure_nfr.py --mode nfr --limit 3
 powershell -NoProfile -File scripts/stop-demo.ps1
 ```
+
+Các test chạy qua Docker (`tests/security`, `tests/evaluation/w07-nfr`) chạy cục bộ trên máy; chúng không nằm trong CI GitHub Actions vì repo không chứa thư mục `models/`.
 
 Log của các dịch vụ khi chạy trực tiếp nằm trong `tmp/hello-world/`.
 

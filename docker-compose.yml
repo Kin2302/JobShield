@@ -3,8 +3,9 @@ services:
     build:
       context: ./services/ai
     environment:
-      JOBSHIELD_MODEL_DIR: /app/models/v3/jobshield-phobert-v3-typeA
-      JOBSHIELD_VNCORENLP_DIR: /app/models/vncorenlp
+      JOBSHIELD_MODEL_DIR: /app/models/v4/jobshield-xlmr-v4
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
     volumes:
       - ./models:/app/models:ro
     healthcheck:
@@ -25,8 +26,6 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       AiService__BaseUrl: http://ai:8001/
-      Groq__ApiKey: ${GROQ_API_KEY:-}
-      Groq__Model: ${GROQ_MODEL:-openai/gpt-oss-20b}
       RateLimiting__PermitLimit: ${RATE_LIMIT_PERMIT:-20}
       RateLimiting__WindowSeconds: ${RATE_LIMIT_WINDOW_SECONDS:-60}
     healthcheck:

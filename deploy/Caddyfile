@@ -1,0 +1,20 @@
+{$JOBSHIELD_DOMAIN::80} {
+	encode zstd gzip
+
+	# Route API and health directly to ASP.NET Core backend (1 proxy hop preserves real client IP for rate limiting)
+	handle /api/* {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy backend:5000
+	}
+
+	handle /health {
+		reverse_proxy backend:5000
+	}
+
+	# Static frontend & SPA routes
+	handle {
+		reverse_proxy frontend:80
+	}
+}

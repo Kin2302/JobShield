@@ -1,0 +1,51 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  ai:
+    restart: unless-stopped
+    environment:
+      JOBSHIELD_DISABLE_DOCS: "1"
+    mem_limit: 3g
+    logging: *default-logging
+
+  backend:
+    restart: unless-stopped
+    mem_limit: 512m
+    logging: *default-logging
+
+  frontend:
+    restart: unless-stopped
+    ports: !reset []
+    mem_limit: 256m
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      frontend:
+        condition: service_started
+      backend:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      JOBSHIELD_DOMAIN: "${JOBSHIELD_DOMAIN:-:80}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - jobshield-net
+    mem_limit: 256m
+    logging: *default-logging
+
+volumes:
+  caddy_data:
+  caddy_config:

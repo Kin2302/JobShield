@@ -43,7 +43,7 @@ public static class AnalyzeEndpoint
             return AnalysisFailed();
         }
 
-        var result = await aiClient.AnalyzeAsync(sentences, cancellationToken);
+        var result = await aiClient.AnalyzeAsync(request.Text, sentences, cancellationToken);
         if (result is null)
         {
             return AnalysisFailed();
