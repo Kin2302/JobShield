@@ -3,11 +3,22 @@ import HomePage from './HomePage.jsx';
 import DetectiveLoading from './DetectiveLoading.jsx';
 import ResultTree from './ResultTree.jsx';
 
+const MAX_TEXT_LENGTH = 10_000;
+
 const feedbackForm = {
   formUrl: import.meta.env.VITE_FEEDBACK_FORM_URL,
   labelEntry: import.meta.env.VITE_FEEDBACK_LABEL_ENTRY,
   codesEntry: import.meta.env.VITE_FEEDBACK_CODES_ENTRY,
 };
+
+function parseGoogleFormUrl(rawUrl) {
+  if (typeof rawUrl !== 'string' || !URL.canParse(rawUrl)) return null;
+  const url = new URL(rawUrl);
+  if (url.origin !== 'https://docs.google.com' ||
+      url.username || url.password ||
+      !/^\/forms\/d\/e\/[\w-]+\/viewform$/.test(url.pathname)) return null;
+  return url;
+}
 
 function feedbackUrl(label, findings, { formUrl, labelEntry, codesEntry }) {
   if (!['suspicious', 'not_detected'].includes(label)) return null;
@@ -15,10 +26,8 @@ function feedbackUrl(label, findings, { formUrl, labelEntry, codesEntry }) {
       !/^entry\.\d+$/.test(codesEntry) ||
       labelEntry === codesEntry) return null;
 
-  const url = URL.canParse(formUrl) ? new URL(formUrl) : null;
-  if (url?.origin !== 'https://docs.google.com' ||
-      url.username || url.password ||
-      !/^\/forms\/d\/e\/[\w-]+\/viewform$/.test(url.pathname)) return null;
+  const url = parseGoogleFormUrl(formUrl);
+  if (!url) return null;
 
   const codes = ['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08'].filter(code =>
     findings.some(finding => finding.code === code)
@@ -30,6 +39,36 @@ function feedbackUrl(label, findings, { formUrl, labelEntry, codesEntry }) {
   }).toString();
   url.hash = '';
   return url.href;
+}
+
+function contributeUrl(rawUrl) {
+  const url = parseGoogleFormUrl(rawUrl);
+  if (!url) return null;
+  url.search = '';
+  url.hash = '';
+  return url.href;
+}
+
+async function errorMessageForResponse(response) {
+  if (response.status === 429) {
+    return 'Bạn đã gửi quá nhiều yêu cầu trong thời gian ngắn (tối đa 20 lượt/phút). Vui lòng chờ một lát rồi thử lại.';
+  }
+  if (response.status === 413) {
+    return 'Nội dung gửi lên vượt quá dung lượng tối đa (32 KB). Vui lòng rút gọn và thử lại.';
+  }
+  if (response.status === 400) {
+    try {
+      const problem = await response.json();
+      if (typeof problem?.title === 'string' && problem.title.trim()) return problem.title.trim();
+    } catch {
+      // Ignore malformed error body and fall back to default 400 message.
+    }
+    return 'Nội dung không hợp lệ hoặc vượt quá giới hạn 10.000 ký tự. Vui lòng kiểm tra lại.';
+  }
+  if ([502, 503, 504].includes(response.status)) {
+    return 'Dịch vụ phân tích đang bận hoặc tạm gián đoạn. Bạn có thể thử lại sau vài giây.';
+  }
+  return 'Chưa thể phân tích nội dung. Bạn có thể thử lại.';
 }
 
 function validAnalysis(result, text) {
@@ -80,6 +119,10 @@ export default function App() {
   async function analyze(event) {
     event.preventDefault();
     if (!text.trim() || pending.current) return;
+    if (text.length > MAX_TEXT_LENGTH) {
+      setError('Nội dung vượt quá giới hạn 10.000 ký tự. Vui lòng rút gọn trước khi kiểm tra.');
+      return;
+    }
     pending.current = true;
     setError('');
     setScreen('loading');
@@ -90,7 +133,7 @@ export default function App() {
         body: JSON.stringify({ text }),
         signal: AbortSignal.timeout(150000),
       });
-      if (!response.ok) throw new Error('Chưa thể phân tích nội dung. Bạn có thể thử lại.');
+      if (!response.ok) throw new Error(await errorMessageForResponse(response));
       const analysis = await response.json();
       if (!validAnalysis(analysis, text)) throw new Error('Dịch vụ trả về kết quả không hợp lệ.');
       setResult(analysis);
@@ -106,7 +149,9 @@ export default function App() {
     }
   }
 
+  const overLimit = text.length > MAX_TEXT_LENGTH;
   const feedbackHref = result && feedbackUrl(result.label, result.findings, feedbackForm);
+  const contributeHref = contributeUrl(import.meta.env.VITE_CONTRIBUTE_CASE_FORM_URL);
   return (
     <>
       <a href="#content" className="skip-link">Đến nội dung chính</a>
@@ -124,7 +169,7 @@ export default function App() {
         </div>
       </header>
       <main id="content" tabIndex={-1} ref={main}>
-        {screen === 'home' && <HomePage onStart={openInput} />}
+        {screen === 'home' && <HomePage onStart={openInput} contributeHref={contributeHref} />}
         {screen === 'input' && (
           <section className="entry page-shell">
             <h1>Hồ sơ đến tay</h1><div className="case-desk"><aside className="desk-note">Ghi chú của Soi<strong>{caseTitle ? 'Hồ sơ đã đến. Bạn kiểm tra lại nội dung nhé.' : 'Dán hồ sơ lên tờ giấy này để tôi xem nhé.'}</strong></aside>
@@ -133,10 +178,13 @@ export default function App() {
               <p id="input-hint">Nội dung được tách câu và phân tích cục bộ, không gửi sang dịch vụ bên thứ ba.</p>
               <textarea id="input" value={text} aria-describedby="input-hint" autoComplete="off"
                 placeholder="Dán nội dung vào đây…" onChange={event => { setText(event.target.value); setError(''); }} />
+              <p className="char-counter" data-over={overLimit}>
+                {text.length.toLocaleString('vi-VN')} / 10.000 ký tự{overLimit ? ' — Vượt giới hạn cho phép' : ''}
+              </p>
               {error && <p className="input-error" role="alert">{error}</p>}
               <div className="entry-actions">
                 <button className="secondary" type="button" onClick={() => setScreen('home')}>Về trang chủ</button>
-                <button className="primary" disabled={!text.trim()}>{error ? 'Thử lại' : 'Kiểm tra'} <span aria-hidden="true">→</span></button>
+                <button className="primary" disabled={!text.trim() || overLimit}>{error ? 'Thử lại' : 'Kiểm tra'} <span aria-hidden="true">→</span></button>
               </div>
             </form></div>
           </section>
@@ -150,6 +198,7 @@ export default function App() {
             <div className="result-actions">
               <button type="button" className="primary" onClick={() => openInput()}>Kiểm tra nội dung khác</button>
               {feedbackHref && <a href={feedbackHref} target="_blank" rel="noopener noreferrer">Góp ý kết quả ↗</a>}
+              {contributeHref && <a href={contributeHref} target="_blank" rel="noopener noreferrer">Đóng góp tình huống thực tế ↗</a>}
             </div>
           </div>
         )}

@@ -40,7 +40,9 @@ main:focus { outline:none; }
 .entry-actions,.result-actions { display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; margin-top:1.2rem; }
 .entry-actions { justify-content:space-between; }
 .entry-actions .secondary { color:#29465f; border-color:#8f9aa2; }
-.input-error { color:#922d21; }
+.input-error { color:#922d21; font-weight:600; }
+.char-counter { margin:.55rem 0 0; font-size:.82rem; color:#475974; text-align:right; }
+.char-counter[data-over=true] { color:#922d21; font-weight:600; }
 .result-actions a { color:#5eead4; }
 .soi-narrator { display:flex; align-items:flex-start; gap:.75rem; }
 .soi-portrait { flex:none; width:68px; background:#13305c; border-radius:14px; padding:6px; }

@@ -11,6 +11,7 @@ Docker chưa bật thì cả file được bỏ qua (skip).
 """
 
 import os
+from urllib.parse import urlparse
 
 import httpx
 import pytest
@@ -73,6 +74,9 @@ def test_security_headers_once(path):
 
 @pytest.mark.parametrize("port", [5000, 8001])
 def test_internal_ports_not_exposed(port):
+    host = (urlparse(BASE_URL).hostname or "").lower()
+    if host not in {"127.0.0.1", "localhost"}:
+        pytest.skip("Chỉ kiểm tra cổng loopback trên Docker local.")
     with pytest.raises((httpx.ConnectError, httpx.ConnectTimeout)):
         httpx.get(f"http://127.0.0.1:{port}/health", timeout=2)
 

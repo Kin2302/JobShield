@@ -1,5 +1,6 @@
 using JobShield.Application;
 using JobShield.Infrastructure;
+using Microsoft.Extensions.Logging;
 
 namespace JobShield.Api;
 
@@ -14,7 +15,8 @@ public static class AnalyzeEndpoint
         ISentenceSplitService splitService,
         AiServiceClient aiClient,
         ScenarioCatalog catalog,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        ILoggerFactory? loggerFactory = null)
     {
         if (string.IsNullOrWhiteSpace(request.Text))
         {
@@ -43,12 +45,18 @@ public static class AnalyzeEndpoint
             return AnalysisFailed();
         }
 
-        var result = await aiClient.AnalyzeAsync(request.Text, sentences, cancellationToken);
-        if (result is null)
+        var aiCall = await aiClient.AnalyzeDetailedAsync(request.Text, sentences, cancellationToken);
+        if (aiCall.Result is null)
         {
+            loggerFactory?.CreateLogger("JobShield.Api.AnalyzeEndpoint").LogWarning(
+                "AI service failed: reason={Reason}, upstreamStatus={UpstreamStatus}, sentenceCount={SentenceCount}",
+                aiCall.FailureReason,
+                aiCall.UpstreamStatusCode,
+                sentences.Count);
             return AnalysisFailed();
         }
 
+        var result = aiCall.Result;
         var selection = catalog.Select(result.Findings);
         return Results.Ok(new
         {

@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!.env.deploy.example
 *.pem
 *.key
 credentials*.json
@@ -38,8 +39,6 @@ backend/.vs/
 .idea/
 *.log
 *.zip
-services/ai/phobert-v1/
-services/ai/jobshield-phobert-v2-result/
 services/ai/.env
 frontend/.env.local
 ~$*

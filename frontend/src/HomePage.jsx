@@ -56,7 +56,7 @@ function SamplePreview({ sample, onReturn, onStart }) {
   </article>;
 }
 
-export default function HomePage({ onStart }) {
+export default function HomePage({ onStart, contributeHref }) {
   const [active, setActive] = useState(null);
   const lastCard = useRef(null);
   const fan = useRef(null);
@@ -81,5 +81,12 @@ export default function HomePage({ onStart }) {
     <section className="how"><h2>Hoạt động trong 3 bước</h2><ol>{steps.map(([title, detail],i) =>
       <li key={title}><span className="how-icon" aria-hidden="true">{['▤','⌕','✓'][i]}</span><small>0{i+1}</small><h3>{title}</h3><p>{detail}</p></li>)}</ol>
       <button className="primary" onClick={() => onStart()}>Vào công cụ <span aria-hidden="true">→</span></button></section>
+    {contributeHref && (
+      <section className="contribute-box" aria-labelledby="contribute-heading">
+        <h2 id="contribute-heading">Đóng góp tình huống thực tế</h2>
+        <p>Bạn từng gặp tin tuyển dụng hoặc hội thoại đáng ngờ? Hãy gửi mẫu ẩn danh (nhớ che SĐT, số tài khoản, CCCD trước khi gửi) để giúp JobShield cập nhật dữ liệu nhận diện.</p>
+        <a className="secondary" href={contributeHref} target="_blank" rel="noopener noreferrer">Gửi tình huống lừa đảo bạn từng gặp ↗</a>
+      </section>
+    )}
   </div>;
 }

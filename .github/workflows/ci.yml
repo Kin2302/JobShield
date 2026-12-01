@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, master, v4-xlmr]
+    branches: [main]
   pull_request:
-    branches: [main, master, v4-xlmr]
+    branches: [main]
 
 jobs:
   backend:
@@ -44,10 +44,53 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: "frontend/package-lock.json"
       - run: npm ci
       - run: npm run build
+
+  frontend-ui:
+    name: Frontend UI (Playwright Mock)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build frontend with sample Google Forms URLs
+        working-directory: frontend
+        env:
+          VITE_FEEDBACK_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf_ci_feedback_sample/viewform"
+          VITE_FEEDBACK_LABEL_ENTRY: "entry.1000001"
+          VITE_FEEDBACK_CODES_ENTRY: "entry.1000002"
+          VITE_CONTRIBUTE_CASE_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSf_ci_contribute_sample/viewform"
+        run: |
+          npm ci
+          npm run build
+      - name: Install Playwright Chromium
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install chromium
+      - name: Run Playwright UI flow tests
+        env:
+          JOBSHIELD_WEB_URL: "http://127.0.0.1:4173"
+          JOBSHIELD_EXPECT_FORMS: "1"
+        run: |
+          npx --prefix frontend vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173 >/dev/null 2>&1; then
+              break
+            fi
+            sleep 0.5
+          done
+          python -m unittest tests/test_frontend_flow.py -v

@@ -160,6 +160,62 @@ class FrontendFlowTests(unittest.TestCase):
         for title in ("Vụ việc có thật", "Diễn biến giả định"):
             expect(self.page.get_by_role("heading", name=title)).to_have_count(0)
 
+    def test_character_counter_and_specific_http_errors(self):
+        self.button("Bắt đầu kiểm tra").click()
+        field = self.page.get_by_role("textbox")
+        counter = self.page.locator(".char-counter")
+        expect(counter).to_contain_text("0 / 10.000 ký tự")
+
+        over_text = "a" * 10_001
+        field.fill(over_text)
+        expect(counter).to_contain_text("10.001 / 10.000 ký tự")
+        expect(counter).to_have_attribute("data-over", "true")
+        expect(self.button("Kiểm tra")).to_be_disabled()
+
+        valid_text = "Tuyển nhân viên văn phòng làm giờ hành chính."
+        field.fill(valid_text)
+        expect(counter).to_have_attribute("data-over", "false")
+        self.submit(valid_text).fulfill(status=429, json={"title": "Too many requests"})
+        expect(self.page.get_by_role("alert")).to_contain_text("20 lượt/phút")
+
+        self.submit(valid_text, "Thử lại").fulfill(status=413, body="Payload Too Large")
+        expect(self.page.get_by_role("alert")).to_contain_text("32 KB")
+
+    def test_google_forms_links_match_build_config(self):
+        expect_forms = os.getenv("JOBSHIELD_EXPECT_FORMS") == "1"
+        home_contribute = self.page.get_by_role("link", name=re.compile("Gửi tình huống lừa đảo"))
+        if expect_forms:
+            expect(home_contribute).to_be_visible()
+            expect(home_contribute).to_have_attribute("href", re.compile(r"^https://docs\.google\.com/forms/d/e/"))
+            expect(home_contribute).to_have_attribute("target", "_blank")
+            expect(home_contribute).to_have_attribute("rel", "noopener noreferrer")
+        else:
+            expect(home_contribute).to_have_count(0)
+
+        self.button("Bắt đầu kiểm tra").click()
+        text = "Em cần nộp phí hồ sơ 500.000đ."
+        self.page.get_by_role("textbox").fill(text)
+        self.submit(text).fulfill(json={
+            "label": "suspicious",
+            "findings": [{"code": "G01", "evidenceSentenceIds": ["c1"]}],
+            "sentences": [{"id": "c1", "start": 0, "end": len(text), "text": text}],
+        })
+
+        feedback_link = self.page.get_by_role("link", name=re.compile("Góp ý kết quả"))
+        result_contribute = self.page.get_by_role("link", name=re.compile("Đóng góp tình huống thực tế"))
+        if expect_forms:
+            expect(feedback_link).to_be_visible()
+            href = feedback_link.get_attribute("href") or ""
+            self.assertRegex(href, r"^https://docs\.google\.com/forms/d/e/")
+            self.assertIn("G01", href)
+            expect(feedback_link).to_have_attribute("target", "_blank")
+            expect(feedback_link).to_have_attribute("rel", "noopener noreferrer")
+            expect(result_contribute).to_be_visible()
+            expect(result_contribute).to_have_attribute("href", re.compile(r"^https://docs\.google\.com/forms/d/e/"))
+        else:
+            expect(feedback_link).to_have_count(0)
+            expect(result_contribute).to_have_count(0)
+
 
 if __name__ == "__main__":
     unittest.main()

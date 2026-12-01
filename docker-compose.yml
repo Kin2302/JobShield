@@ -40,6 +40,11 @@ services:
   frontend:
     build:
       context: ./frontend
+      args:
+        VITE_FEEDBACK_FORM_URL: ${VITE_FEEDBACK_FORM_URL:-}
+        VITE_FEEDBACK_LABEL_ENTRY: ${VITE_FEEDBACK_LABEL_ENTRY:-}
+        VITE_FEEDBACK_CODES_ENTRY: ${VITE_FEEDBACK_CODES_ENTRY:-}
+        VITE_CONTRIBUTE_CASE_FORM_URL: ${VITE_CONTRIBUTE_CASE_FORM_URL:-}
     depends_on:
       backend:
         condition: service_healthy

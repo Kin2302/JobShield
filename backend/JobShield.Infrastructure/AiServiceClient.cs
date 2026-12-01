@@ -5,9 +5,20 @@ using JobShield.Application;
 
 namespace JobShield.Infrastructure;
 
+public sealed record AiCallResult(
+    AnalysisResult? Result,
+    string? FailureReason,
+    int? UpstreamStatusCode = null);
+
 public sealed class AiServiceClient(HttpClient httpClient)
 {
     public async Task<AnalysisResult?> AnalyzeAsync(
+        string rawText,
+        IReadOnlyList<PreparedSentence> sentences,
+        CancellationToken cancellationToken) =>
+        (await AnalyzeDetailedAsync(rawText, sentences, cancellationToken)).Result;
+
+    public async Task<AiCallResult> AnalyzeDetailedAsync(
         string rawText,
         IReadOnlyList<PreparedSentence> sentences,
         CancellationToken cancellationToken)
@@ -16,7 +27,7 @@ public sealed class AiServiceClient(HttpClient httpClient)
 
         if (string.IsNullOrWhiteSpace(rawText) || sentences.Count == 0)
         {
-            return null;
+            return new AiCallResult(null, "invalid_request");
         }
 
         var body = new
@@ -34,27 +45,31 @@ public sealed class AiServiceClient(HttpClient httpClient)
             using var response = await httpClient.PostAsJsonAsync(
                 "analyze", body, cancellationToken);
 
+            var statusCode = (int)response.StatusCode;
             if (!response.IsSuccessStatusCode)
             {
-                return null;
+                return new AiCallResult(null, "upstream_http_error", statusCode);
             }
 
             var prediction = await response.Content.ReadFromJsonAsync<PredictionJson>(
                 cancellationToken: cancellationToken);
 
-            return ReadResult(prediction, sentences);
+            var parsed = ReadResult(prediction, sentences);
+            return parsed is null
+                ? new AiCallResult(null, "contract_violation", statusCode)
+                : new AiCallResult(parsed, null, statusCode);
         }
         catch (HttpRequestException)
         {
-            return null;
+            return new AiCallResult(null, "network_error");
         }
         catch (JsonException)
         {
-            return null;
+            return new AiCallResult(null, "invalid_json");
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            return null;
+            return new AiCallResult(null, "timeout");
         }
     }
 

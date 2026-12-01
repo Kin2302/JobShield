@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Xunit;
 
 namespace JobShield.Tests;
@@ -195,5 +196,67 @@ public sealed class SecurityTests
         {
             await app.StopAsync();
         }
+    }
+
+    private sealed class RecordingLoggerFactory : ILoggerFactory
+    {
+        public List<(LogLevel Level, string Message)> Entries { get; } = [];
+
+        public void AddProvider(ILoggerProvider provider) { }
+        public ILogger CreateLogger(string categoryName) => new RecordingLogger(Entries);
+        public void Dispose() { }
+
+        private sealed class RecordingLogger(List<(LogLevel, string)> entries) : ILogger
+        {
+            public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+            public bool IsEnabled(LogLevel logLevel) => true;
+            public void Log<TState>(
+                LogLevel logLevel,
+                EventId eventId,
+                TState state,
+                Exception? exception,
+                Func<TState, Exception?, string> formatter) =>
+                entries.Add((logLevel, formatter(state, exception)));
+        }
+    }
+
+    [Fact]
+    public async Task AiServiceClient_ReportsFailureReasons_AndEndpointLogsWithoutPii()
+    {
+        var handler = new StubHttpHandler((_, _) => Task.FromResult(new HttpResponseMessage(HttpStatusCode.InternalServerError)
+        {
+            Content = new StringContent("""{"detail":"boom"}""", Encoding.UTF8, "application/json")
+        }));
+        using var httpClient = new HttpClient(handler) { BaseAddress = new Uri("http://127.0.0.1:8001/") };
+        var aiClient = new AiServiceClient(httpClient);
+        var splitService = new SentenceSplitService();
+        var catalog = ScenarioCatalogLoader.Load();
+        using var loggerFactory = new RecordingLoggerFactory();
+
+        const string secretInput = "Tin nhạy cảm chứa SĐT 0909123456 cần bảo mật.";
+        var detailed = await aiClient.AnalyzeDetailedAsync(
+            secretInput,
+            [new JobShield.Application.PreparedSentence("c1", secretInput, 0, secretInput.Length)],
+            CancellationToken.None);
+
+        Assert.Null(detailed.Result);
+        Assert.Equal("upstream_http_error", detailed.FailureReason);
+        Assert.Equal(500, detailed.UpstreamStatusCode);
+
+        var endpointResult = await AnalyzeEndpoint.HandleAsync(
+            new AnalyzeRequest(secretInput),
+            splitService,
+            aiClient,
+            catalog,
+            CancellationToken.None,
+            loggerFactory);
+
+        Assert.Equal(StatusCodes.Status502BadGateway, ((IStatusCodeHttpResult)endpointResult).StatusCode);
+        var entry = Assert.Single(loggerFactory.Entries);
+        Assert.Equal(LogLevel.Warning, entry.Level);
+        Assert.Contains("upstream_http_error", entry.Message);
+        Assert.Contains("500", entry.Message);
+        Assert.DoesNotContain("0909123456", entry.Message);
+        Assert.DoesNotContain("Tin nhạy cảm", entry.Message);
     }
 }

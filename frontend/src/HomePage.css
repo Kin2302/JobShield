@@ -52,3 +52,7 @@
 }
 .sample-preview { animation:pull-file .35s ease-out; }
 @keyframes pull-file { from { transform:translateY(24px); opacity:.3; } }
+.contribute-box { margin-top:3rem; padding:1.6rem clamp(1rem,3vw,2rem); border:1px solid #ffffff21; border-radius:20px; background:#ffffff09; text-align:center; }
+.contribute-box h2 { margin:0 0 .5rem; font-size:1.3rem; }
+.contribute-box p { max-width:600px; margin:0 auto 1.2rem; color:#bdc9d9; line-height:1.55; }
+.contribute-box a { text-decoration:none; }
