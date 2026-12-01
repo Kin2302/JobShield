@@ -74,6 +74,13 @@ if [ ! -f models/v4/jobshield-xlmr-v4/model_meta.json ]; then
   echo 'ERROR: Thieu model weights models/v4/jobshield-xlmr-v4/ tren Azure VM.' >&2
   exit 1
 fi
+if [ -d "$HOME/.docker" ] && [ ! -w "$HOME/.docker" -o -e "$HOME/.docker/buildx/.lock" -a ! -w "$HOME/.docker/buildx/.lock" ]; then
+  sudo -n chown -R "$(id -un):$(id -gn)" "$HOME/.docker" 2>/dev/null || true
+fi
+DOCKER_CMD="docker"
+if ! docker info >/dev/null 2>&1 && sudo -n docker info >/dev/null 2>&1; then
+  DOCKER_CMD="sudo docker"
+fi
 git fetch origin --prune
 git checkout main
 git pull --ff-only origin main
@@ -81,11 +88,11 @@ if [ ! -f .env ]; then
   echo 'WARNING: Chua co file .env tren VM (neu can Google Forms hay tao .env tu .env.example).'
 fi
 export JOBSHIELD_DOMAIN="__DOMAIN__"
-docker compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
+$DOCKER_CMD compose -f docker-compose.yml -f docker-compose.prod.yml up --build -d
 for i in $(seq 1 36); do
-  if docker compose -f docker-compose.yml -f docker-compose.prod.yml ps --format json | grep -q '"Health":"unhealthy"'; then
+  if $DOCKER_CMD compose -f docker-compose.yml -f docker-compose.prod.yml ps --format json | grep -q '"Health":"unhealthy"'; then
     echo 'ERROR: Co container unhealthy.' >&2
-    docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
+    $DOCKER_CMD compose -f docker-compose.yml -f docker-compose.prod.yml ps
     exit 1
   fi
   if curl -fsSk --resolve "__DOMAIN__:443:127.0.0.1" "https://__DOMAIN__/health" >/dev/null 2>&1 || curl -fsS http://127.0.0.1:80/health >/dev/null 2>&1; then
@@ -93,10 +100,11 @@ for i in $(seq 1 36); do
   fi
   sleep 5
 done
-docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
+$DOCKER_CMD compose -f docker-compose.yml -f docker-compose.prod.yml ps
 '@
 
     $remoteCmd = $remoteTemplate.Replace('__APP_DIR__', $expandedAppDir).Replace('__DOMAIN__', $Domain) -replace "`r`n", "`n"
+    $remoteB64 = [Convert]::ToBase64String([System.Text.UTF8Encoding]::new($false).GetBytes($remoteCmd))
     $target = "$VmUser@$VmHost"
 
     if ($DryRun) {
@@ -106,7 +114,7 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml ps
     }
 
     Write-Host "=== 1. Dong bo ma nguon & rebuild Production tren $target ===" -ForegroundColor Cyan
-    $remoteCmd | & ssh -i $SshKey -o StrictHostKeyChecking=accept-new $target "bash -s"
+    & ssh -i $SshKey -o StrictHostKeyChecking=accept-new $target "echo '$remoteB64' | base64 -d | bash"
     if ($LASTEXITCODE -ne 0) {
         throw "SSH deploy that bai voi ma loi $LASTEXITCODE"
     }
