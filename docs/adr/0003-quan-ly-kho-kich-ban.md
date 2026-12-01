@@ -2,11 +2,11 @@
 
 ## Trạng thái (Status)
 
-Đã chấp nhận và cập nhật cho kho v3 (`CatalogVersion = 2.0`) ngày 24/11/2026.
+Đã chấp nhận và đồng bộ cho phiên bản phát hành **`v1.0`** (`CatalogVersion = 2.0`, tích hợp cùng `jobshield-xlmr-v4`) ngày `01/12/2026`.
 
 ## Bối cảnh (Context)
 
-JobShield cần ánh xạ các mã phát hiện `G01`–`G08` từ mô hình `phobert-v3-typeA` sang giải thích dễ hiểu cho sinh viên, bước kiểm tra tiếp theo và vụ việc tham chiếu có nguồn chính thống (HTTPS). Mã phiên bản kho giúp truy vết kết quả ứng với bản nội dung nào.
+JobShield cần ánh xạ các mã phát hiện `G01`–`G08` từ dịch vụ AI (`jobshield-xlmr-v4`) sang giải thích dễ hiểu cho sinh viên, bước kiểm tra tiếp theo (`PossibleNextSteps`) và vụ việc tham chiếu có nguồn chính thống (`https://`). Mã phiên bản kho giúp truy vết kết quả ứng với bản nội dung nào.
 
 ### Các phương án cân nhắc
 
@@ -17,13 +17,13 @@ JobShield cần ánh xạ các mã phát hiện `G01`–`G08` từ mô hình `ph
 
 ## Quyết định (Decision)
 
-Tiếp tục chọn **Phương án B** cho v3. Tệp [RecruitmentScenarios.json](../../backend/JobShield.Infrastructure/RecruitmentScenarios.json) được nâng cấp lên phiên bản **`2.0`** gồm:
+Tiếp tục chọn **Phương án B** cho `v1.0`. Tệp [RecruitmentScenarios.json](../../backend/JobShield.Infrastructure/RecruitmentScenarios.json) giữ phiên bản **`2.0`** gồm:
 
 - Đầy đủ **8 nhóm hành vi `G01`–`G08`** khớp với [Codebook v3](../../data/v3/CODEBOOK.md).
-- **15 vụ việc tham chiếu** kèm đường dẫn nguồn HTTPS đã kiểm chứng.
+- **15 vụ việc tham chiếu** kèm đường dẫn nguồn `https://` đã kiểm chứng.
 - `ScenarioCatalogLoader` nạp và kiểm tra tính hợp lệ của toàn bộ 8 mã, đường dẫn HTTPS và cấu trúc JSON ngay khi Backend khởi động; mọi phản hồi `/api/analyze` đều trả kèm `catalogVersion`.
 
 ## Hệ quả (Consequences)
 
-- Cập nhật kho kịch bản và huấn luyện mô hình AI vẫn tách biệt hoàn toàn: sửa giải thích/vụ việc không cần train lại PhoBERT.
-- Nếu tệp JSON bị thiếu hoặc sai định dạng, Backend dừng ngay lúc khởi động và bị phát hiện sớm bởi `ScenarioCatalogTests` trong CI.
+- Cập nhật kho kịch bản và huấn luyện mô hình `jobshield-xlmr-v4` vẫn tách biệt hoàn toàn: sửa giải thích/vụ việc không cần train lại mô hình AI.
+- Nếu tệp JSON bị thiếu hoặc sai định dạng, Backend dừng ngay lúc khởi động và bị phát hiện sớm bởi `ScenarioCatalogTests` trong GitHub Actions CI.
