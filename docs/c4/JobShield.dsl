@@ -2,7 +2,8 @@ workspace "JobShield" "Kiến trúc phát hành v1.0 (XLM-R v4 + Caddy HTTPS)" {
     model {
         student = person "Sinh viên" "Dán tin tuyển dụng hoặc hội thoại vào web để kiểm tra dấu hiệu lừa đảo và xem câu bằng chứng."
         operator = person "Người vận hành" "Nhận cảnh báo sự cố và theo dõi trạng thái dịch vụ."
-        uptimerobot = softwareSystem "UptimeRobot" "Giám sát GET /health mỗi 5 phút và gửi cảnh báo qua Email/Telegram." "External"
+        uptimerobot = softwareSystem "UptimeRobot" "Giám sát GET /health mỗi 5 phút và gửi cảnh báo qua Email (Gmail)." "External"
+        gforms = softwareSystem "Google Forms / Sheets" "Thu thập góp ý kết quả (pre-fill nhãn & mã G01–G08) và đóng góp tình huống thực tế (che PII)." "External"
 
         jobshield = softwareSystem "JobShield (https://jobshield.tech)" "Hệ thống nhận diện dấu hiệu lừa đảo tuyển dụng tiếng Việt G01–G08 có giải thích." {
             caddy = container "Caddy Reverse Proxy" "Cấp chứng chỉ TLS Let's Encrypt; định tuyến /api/* và /health tới Backend (1 proxy hop), / tới Frontend." "Caddy 2 (Alpine)"
@@ -18,12 +19,14 @@ workspace "JobShield" "Kiến trúc phát hành v1.0 (XLM-R v4 + Caddy HTTPS)" {
         }
 
         student -> jobshield "Kiểm tra tin tuyển dụng và xem giải thích" "HTTPS"
+        student -> gforms "Gửi góp ý kết quả & đóng góp tình huống (che PII)" "HTTPS"
         uptimerobot -> jobshield "Kiểm tra sức khỏe định kỳ (GET /health)" "HTTPS"
-        uptimerobot -> operator "Gửi cảnh báo khi gián đoạn" "Email / Telegram"
+        uptimerobot -> operator "Gửi cảnh báo khi gián đoạn" "Email (Gmail)"
 
         student -> caddy "Truy cập giao diện & gửi POST /api/analyze" "HTTPS (443)"
         uptimerobot -> caddy "GET /health" "HTTPS (443)"
         caddy -> web "Phục vụ tệp tĩnh SPA (/)" "HTTP (80)"
+        web -> gforms "Mở 2 link Google Forms (pre-fill nhãn & mã)" "HTTPS"
         caddy -> api "Chuyển tiếp /api/* và /health (1 hop)" "HTTP (5000)"
         api -> ai "Gửi danh sách câu và raw_text" "HTTP (8001) · POST /analyze"
 
@@ -38,13 +41,13 @@ workspace "JobShield" "Kiến trúc phát hành v1.0 (XLM-R v4 + Caddy HTTPS)" {
     views {
         systemContext jobshield "C1" {
             title "C1 - JobShield v1.0: Bối cảnh hệ thống"
-            include student operator jobshield uptimerobot
+            include student operator jobshield uptimerobot gforms
             autoLayout tb 260 180
         }
 
         container jobshield "C2" {
             title "C2 - JobShield v1.0: Các container triển khai"
-            include student operator caddy web api ai uptimerobot
+            include student operator caddy web api ai uptimerobot gforms
             autoLayout tb 260 180
         }
 

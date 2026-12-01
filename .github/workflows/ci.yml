@@ -78,19 +78,25 @@ jobs:
       - name: Install Playwright Chromium
         run: |
           python -m pip install --upgrade pip playwright
-          python -m playwright install chromium
+          python -m playwright install --with-deps chromium
       - name: Run Playwright UI flow tests
         env:
           JOBSHIELD_WEB_URL: "http://127.0.0.1:4173"
           JOBSHIELD_EXPECT_FORMS: "1"
         run: |
-          npx --prefix frontend vite preview --host 127.0.0.1 --port 4173 --strictPort &
+          (cd frontend && npx vite preview --host 127.0.0.1 --port 4173 --strictPort) &
           SERVER_PID=$!
-          trap "kill $SERVER_PID || true" EXIT
+          trap "kill $SERVER_PID 2>/dev/null || true" EXIT
+          READY=0
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:4173 >/dev/null 2>&1; then
+              READY=1
               break
             fi
             sleep 0.5
           done
+          if [ "$READY" -ne 1 ]; then
+            echo "Vite preview server failed to start on port 4173" >&2
+            exit 1
+          fi
           python -m unittest tests/test_frontend_flow.py -v
